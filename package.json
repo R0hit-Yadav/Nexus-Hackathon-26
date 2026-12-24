@@ -1,0 +1,19 @@
+{
+  "name": "interactup-take-the-stage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Take the Stage: a reimagined InteractUp website for the InteractUp Nexus National Hackathon 2026.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "bash scripts/deploy-pages.sh"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21"
+  }
+}
