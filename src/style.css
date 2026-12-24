@@ -115,68 +115,29 @@ code { font: 500 .88em ui-monospace, SFMono-Regular, Menlo, monospace; backgroun
 .text-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--accent-2); border-bottom: 1.5px solid currentColor; padding-bottom: 2px; align-self: flex-start; }
 
 /* ---------------- INTRO ---------------- */
-/* Timeline (s): 0 smoke ribbon · 1.2 sparks implode · 1.95 flash · 2.0 neon trails draw the bubbles
-   3.05 logo materialises · 3.9 lens flare -> star · 4.5 wordmark wipes in · 4.9 aura · 5.5 sheen · 6.3 fly */
-.intro { position: fixed; inset: 0; z-index: 200; }
-.intro-curtain { position: absolute; inset: 0; background: var(--bg); transition: transform 1.05s cubic-bezier(.76, 0, .24, 1); }
+/* The logo film (public/intro.mp4) plays on a black stage. At 9.62s the live SVG logo and
+   wordmark cross-fade with the film's own logo (positioned by intro.js to the same pixels),
+   and at the end they fly into the nav while the curtain rises. */
+.intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; }
+.intro-curtain { position: absolute; inset: 0; background: #040404; transition: transform 1.05s cubic-bezier(.76, 0, .24, 1); }
 .intro.exit .intro-curtain { transform: translateY(-100%); }
-.intro-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .5s; }
-.intro.exit .intro-fx, .intro.done .intro-fx { opacity: 0; }
-.intro-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding-top: 2vh; }
-.intro-fly { transform-origin: 0 0; will-change: transform; }
-.intro-mark { height: clamp(150px, 30vh, 270px); max-height: 56vw; width: auto; aspect-ratio: 412 / 476; overflow: visible; }
-.intro-word { position: relative; display: block; font: 700 clamp(40px, 6.4vh, 62px)/1 var(--text); letter-spacing: -0.035em; color: var(--brand-ink); opacity: 0;
-  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
-  -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-[data-theme="dark"] .intro-word { text-shadow: 0 0 26px rgba(255, 255, 255, .28); }
+.intro-video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; transition: opacity .55s ease; }
+.intro-video.edge { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
+.intro.lock .intro-video { opacity: 0; transition-duration: .32s; }
+.intro-fly { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; opacity: 0; transition: opacity .3s ease; }
+.intro.lock .intro-fly { opacity: 1; }
+.intro-mark { display: block; width: auto; aspect-ratio: 412 / 476; overflow: visible; }
+.intro-word { display: block; white-space: nowrap; font: 700 58px/1 var(--text); letter-spacing: -0.035em; color: #fff; text-shadow: 0 0 22px rgba(255, 255, 255, .25); transition: color .9s ease, text-shadow .5s; }
 .intro-word b { color: var(--logo-orange); font-weight: 700; }
-.intro-word::after { content: attr(data-text); position: absolute; inset: 0; color: transparent; text-shadow: none; background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%) no-repeat; background-size: 250% 100%; background-position: 150% 0; -webkit-background-clip: text; background-clip: text; }
-.intro-skip { position: absolute; bottom: 30px; right: 32px; font-size: .88rem; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line-2); padding-bottom: 2px; transition: opacity .3s; }
+.intro.exit .intro-word { color: var(--brand-ink); text-shadow: none; }
+.intro-skip { position: absolute; bottom: 30px; right: 32px; z-index: 2; font-size: .88rem; font-weight: 500; color: rgba(255, 255, 255, .6); border-bottom: 1px solid rgba(255, 255, 255, .25); padding-bottom: 2px; transition: opacity .3s; }
 .intro.exit .intro-skip { opacity: 0; }
-
-/* neon light trails (built by intro.js): whips near the centre, then the two bubbles */
-.im-neon path { fill: none; stroke-linecap: round; stroke-dasharray: 0 1; opacity: 0; }
-.n-glow path { stroke: url(#iu-neon); stroke-width: 40; }
-.n-core path { stroke: url(#iu-core); stroke-width: 9; }
-.intro.play .n-w1 { animation: iu-whip .8s cubic-bezier(.3, .6, .3, 1) 1.95s forwards; }
-.intro.play .n-w2 { animation: iu-whip .85s cubic-bezier(.3, .6, .3, 1) 2.06s forwards; }
-.intro.play .n-lr { animation: iu-trace 1.1s cubic-bezier(.45, .05, .25, 1) 2.2s forwards; }
-.intro.play .n-rr { animation: iu-trace 1.1s cubic-bezier(.45, .05, .25, 1) 2.36s forwards; }
-.intro.play .im-neon { animation: iu-out .7s ease 3.55s forwards; }
-/* glowing edge around the solid logo as it materialises */
-.im-edge { opacity: 0; }
-.im-edge path { fill: none; stroke-linejoin: round; }
-.e-glow { stroke: url(#iu-neon); stroke-width: 12; }
-.e-core { stroke: url(#iu-core); stroke-width: 2.6; }
-.intro.play .im-edge { animation: iu-edge 1.8s ease 2.9s forwards; }
-.im-solid, .im-star { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
-/* on the stage the logo shows in its two bright blues (as in the film), then takes the
-   theme colours of the nav logo while it flies there */
-.intro { --i-navy: #2B55C9; --i-blue: #3D7EF2; }
-[data-theme="light"] .intro { --i-navy: #1F3885; --i-blue: #2563EB; }
+/* the live logo starts in the film's colours, then takes the nav colours as it flies */
+.intro { --i-navy: #253B7A; --i-blue: #2B5ECE; }
 .im-solid [stroke="#1F3885"] { stroke: var(--i-navy); } .im-solid [fill="#1F3885"] { fill: var(--i-navy); }
 .im-solid [stroke="#2563EB"] { stroke: var(--i-blue); } .im-solid [fill="#2563EB"] { fill: var(--i-blue); }
 .im-solid path { transition: fill .9s ease, stroke .9s ease; }
 .intro.exit .im-solid { --i-navy: var(--logo-navy); --i-blue: var(--logo-blue); }
-.intro.play .im-solid { animation: iu-solid .95s cubic-bezier(.2, .8, .2, 1) 3.05s forwards; }
-.intro.play .im-star { animation: iu-starpop .65s cubic-bezier(.34, 1.56, .64, 1) 4.28s forwards; }
-.im-sheen { transform: translateX(-240px); }
-.intro.play .im-sheen { animation: iu-sheen 1.15s cubic-bezier(.45, 0, .2, 1) 5.45s forwards; }
-.intro.play .intro-word { animation: iu-wipe 1s cubic-bezier(.3, .6, .2, 1) 4.5s forwards; }
-.intro.play .intro-word::after { animation: iu-wsheen 1.15s ease 5.6s forwards; }
-@keyframes iu-whip { 0% { stroke-dasharray: 0 1; stroke-dashoffset: 0; opacity: 0; } 4% { opacity: 1; } 70% { stroke-dasharray: .5 1; stroke-dashoffset: -.45; opacity: 1; } 100% { stroke-dasharray: .15 1; stroke-dashoffset: -1; opacity: 0; } }
-@keyframes iu-trace { 0% { stroke-dasharray: 0 1; stroke-dashoffset: 0; opacity: 0; } 4%, 100% { opacity: 1; } 55% { stroke-dasharray: .34 1; stroke-dashoffset: -.42; } 100% { stroke-dasharray: 1 0; stroke-dashoffset: 0; } }
-@keyframes iu-out { to { opacity: 0; } }
-@keyframes iu-edge { 0% { opacity: 0; } 25%, 50% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes iu-solid { from { opacity: 0; transform: scale(.94); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes iu-starpop { from { opacity: 0; transform: scale(0) rotate(-120deg); } to { opacity: 1; transform: none; } }
-@keyframes iu-sheen { to { transform: translateX(520px); } }
-@keyframes iu-wipe { 0% { opacity: 1; -webkit-mask-position: 100% 0; mask-position: 100% 0; filter: blur(4px); } 100% { opacity: 1; -webkit-mask-position: 0 0; mask-position: 0 0; filter: none; } }
-@keyframes iu-wsheen { to { background-position: -60% 0; } }
-/* skipped: jump straight to the finished lockup */
-.intro.done .im-neon, .intro.done .im-edge { display: none; }
-.intro.done .im-solid, .intro.done .im-star { animation: none; opacity: 1; transform: none; filter: none; }
-.intro.done .intro-word { animation: none; opacity: 1; -webkit-mask-image: none; mask-image: none; filter: none; }
 /* nav brand waits for the intro */
 body.is-intro .nav .brand { opacity: 0; }
 
@@ -556,7 +517,6 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .search-btn span, .search-btn kbd { display: none; }
   .burger { display: flex; }
   .nav-actions .btn { display: none; }
-  .intro-stage { gap: 16px; }
   .hero { padding-top: 84px; }
   .hero-visual { height: 330px; }
   .mic-txt small { display: none; }
