@@ -3,38 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InteractUp — Take the Stage | Free Public Speaking & Leadership Community</title>
+  <title>InteractUp — Find your voice. Then use it.</title>
   <meta name="description" content="InteractUp is a 100% free public speaking, debate and leadership community for 6,000+ students, colleges, brands and founders across 45+ campuses in India." />
-  <meta property="og:title" content="InteractUp — Take the Stage" />
-  <meta property="og:description" content="Find your voice. Then use it. A free national youth community for speaking, leadership and real-world projects." />
-  <meta name="theme-color" content="#07060d" />
-  <link rel="icon" type="image/png" href="/logo.png" />
-  <meta property="og:image" content="/logo.png" />
+  <meta property="og:title" content="InteractUp — Find your voice. Then use it." />
+  <meta property="og:description" content="A free national youth community for speaking, leadership and real-world projects." />
+  <meta property="og:image" content="/favicon.svg" />
+  <meta name="theme-color" content="#F5F2EA" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+  <link rel="apple-touch-icon" href="/favicon-180.png" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
-<body>
+<body class="is-intro">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
-  <div class="spot" aria-hidden="true"></div>
+
+  <!-- INTRO: logo builds itself, then flies into the nav as the curtain rises -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-curtain"></div>
+    <div class="intro-stage">
+      <div class="intro-lockup" id="intro-lockup">
+        <svg class="intro-mark" id="intro-mark" viewBox="56 4 412 476" fill="none">
+          <g class="im-rtail"><path d="M365 414L441 456L422 372Z" fill="#2563EB"/></g>
+          <path class="im-draw im-rring" pathLength="1" d="M279.3 212.6A108 108 0 1 1 272.8 399.6" stroke="#2563EB" stroke-width="36"/>
+          <g class="im-ltail"><path d="M157 427L76 468L94 380Z" fill="#1F3885"/></g>
+          <path class="im-draw im-lring" pathLength="1" d="M216.8 189.8A120 120 0 1 0 308.8 267.0C316 262 300 196 264 150" stroke="#1F3885" stroke-width="36"/>
+          <path class="im-flame" d="M266 216C316 264 306 354 226 406C242 352 250 284 266 216Z" fill="#F26B35"/>
+          <path class="im-draw im-stem" pathLength="1" d="M216 414C170 330 254 250 264 148" stroke="#1F3885" stroke-width="32"/>
+          <path class="im-head" d="M264 84L304 152H224Z" fill="#1F3885"/>
+          <g class="im-burst" stroke="#F26B35" stroke-width="5" stroke-linecap="round">
+            <path d="M264 -14V-30"/><path d="M300 4L312 -8"/><path d="M228 4L216 -8"/><path d="M318 40H334"/><path d="M210 40H194"/>
+          </g>
+          <path class="im-star" d="M264 10Q268 36 294 40Q268 44 264 70Q260 44 234 40Q260 36 264 10Z" fill="#F26B35"/>
+        </svg>
+        <span class="intro-word" id="intro-word">Interact<b>Up</b></span>
+      </div>
+      <p class="intro-tag">Accelerating potential</p>
+    </div>
+    <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
+  </div>
 
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="InteractUp home">
-      <img src="/mark.png" alt="" width="34" height="29" />
-      <span>Interact<b>Up</b></span>
+      <img class="brand-mark" src="/mark.svg" alt="" width="31" height="36" />
+      <span class="brand-word">Interact<b>Up</b></span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#booth">Speak Booth</a>
+      <a href="#booth">Speaker booth</a>
       <a href="#ecosystems">Programs</a>
       <a href="#colleges">Colleges</a>
       <a href="#partners">Partners</a>
       <a href="#founders">Founders</a>
     </nav>
     <div class="nav-actions">
-      <button class="kbd-btn" id="open-palette" aria-label="Open quick search"><span>Search</span><kbd>Ctrl K</kbd></button>
-      <a class="btn btn-sm btn-primary" data-link="community" target="_blank" rel="noopener">Join free</a>
+      <button class="search-btn" id="open-palette" aria-label="Search the site"><i data-icon="Search" data-size="16"></i><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-dark btn-sm" data-link="community" target="_blank" rel="noopener">Join free</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -42,158 +69,174 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="top">
-      <canvas id="orb" aria-hidden="true"></canvas>
-      <div class="hero-inner">
-        <div class="persona" role="tablist" aria-label="Who are you?">
-          <span class="persona-q">I'm a</span>
-          <button role="tab" data-persona="student" aria-selected="true">Student</button>
-          <button role="tab" data-persona="college" aria-selected="false">College</button>
-          <button role="tab" data-persona="brand" aria-selected="false">Brand</button>
-          <button role="tab" data-persona="founder" aria-selected="false">Founder</button>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="persona" role="tablist" aria-label="I am a">
+            <span class="persona-q">I am a</span>
+            <button role="tab" data-persona="student" aria-selected="true">Student</button>
+            <button role="tab" data-persona="college" aria-selected="false">College</button>
+            <button role="tab" data-persona="brand" aria-selected="false">Brand</button>
+            <button role="tab" data-persona="founder" aria-selected="false">Founder</button>
+          </div>
+          <p class="hero-kicker" id="hero-eyebrow">For students &amp; young professionals</p>
+          <h1 class="hero-title" id="hero-title"><span>Find your voice.</span><em>Then use it.</em></h1>
+          <p class="hero-sub" id="hero-sub">A 100% free community where 6,000+ students and young professionals practise speaking, debating and leading every single week.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-dark" id="hero-primary" href="#">Join free on WhatsApp</a>
+            <a class="btn btn-line" id="hero-secondary" href="#booth">Try the 30-second booth</a>
+          </div>
         </div>
-        <p class="eyebrow" id="hero-eyebrow">For students & young professionals</p>
-        <h1 class="hero-title" id="hero-title"><span>Find your voice.</span><span class="grad">Then use it.</span></h1>
-        <p class="hero-sub" id="hero-sub">A 100% free community where 6,000+ students and young professionals practise speaking, debating and leading every single week.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" id="hero-primary" href="#">Join free on WhatsApp</a>
-          <a class="btn btn-ghost" id="hero-secondary" href="#booth">Try the 30-second booth</a>
+        <div class="hero-visual">
+          <canvas id="hero3d" aria-hidden="true"></canvas>
+          <button class="mic-btn" id="orb-mic" type="button" aria-pressed="false">
+            <span class="mic-ic"><i data-icon="Mic" data-size="18"></i></span>
+            <span class="mic-txt"><b>Speak to the logo</b><small>It reacts to your voice. Nothing is recorded.</small></span>
+          </button>
         </div>
-        <button class="orb-hint" id="orb-mic" type="button"><span class="dot"></span> Tap and speak: the stage listens</button>
       </div>
-      <div class="hero-stats" aria-label="InteractUp in numbers">
-        <div><b data-count="6000">0</b><span>+ members</span></div>
-        <div><b data-count="45">0</b><span>+ campus chapters</span></div>
-        <div><b data-count="13">0</b><span>ecosystems</span></div>
-        <div><b>₹0</b><span>membership fee</span></div>
-      </div>
+      <dl class="stats">
+        <div><dt>Members</dt><dd><span data-count="6000">0</span>+</dd></div>
+        <div><dt>Campus chapters</dt><dd><span data-count="45">0</span>+</dd></div>
+        <div><dt>Ecosystems</dt><dd><span data-count="13">0</span></dd></div>
+        <div><dt>Membership fee</dt><dd>₹0</dd></div>
+      </dl>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+    <!-- 3D DRUM -->
+    <section class="drum-band" aria-label="Formats">
+      <p class="drum-line">Every week, our members take the stage for
+        <span class="drum" aria-live="off"><span class="drum-inner" id="drum"></span></span>
+      </p>
+    </section>
 
     <!-- MANIFESTO -->
     <section class="manifesto reveal">
-      <p class="eyebrow">Accelerating potential</p>
-      <h2 class="big-quote">“You don't have to be great to start, but you have to <em>start</em> to be great.”</h2>
-      <p class="muted">InteractUp is a national youth community that turns nervous first-timers into confident speakers, leaders and builders, across engineering, medical, law, management, commerce, arts and sciences. No fees. No gatekeeping. Just the stage.</p>
+      <blockquote>You don't have to be great to start, but you have to <em>start</em> to be great.</blockquote>
+      <p>InteractUp is a national youth community that turns nervous first-timers into confident speakers, leaders and builders. Engineering, medical, law, management, commerce, arts and sciences. No fees, no gatekeeping. Just the stage.</p>
     </section>
 
     <!-- BOOTH -->
-    <section class="section booth" id="booth">
-      <div class="section-head reveal">
-        <p class="eyebrow">The 30-second speaker booth</p>
-        <h2>Your first 30 seconds start here.</h2>
-        <p class="muted">Pick a prompt, hit record and speak. The booth listens live, then coaches you on pace, filler words and confidence. Nothing leaves your browser.</p>
-      </div>
-      <div class="booth-grid reveal">
-        <div class="booth-stage card">
-          <div class="booth-cats" role="tablist" aria-label="Prompt type">
-            <button data-cat="impromptu" class="on">Impromptu</button>
-            <button data-cat="persuade">Persuade</button>
-            <button data-cat="story">Story</button>
-            <button data-cat="interview">Interview</button>
-          </div>
-          <div class="prompt-wrap">
-            <p class="prompt" id="prompt" aria-live="polite">The most underrated skill nobody teaches in college is…</p>
-            <button class="icon-btn" id="shuffle" aria-label="New prompt" title="New prompt">⟳</button>
-          </div>
-          <div class="booth-ring">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="ring"/></svg>
-            <canvas id="wave" width="300" height="300" aria-hidden="true"></canvas>
-            <div class="ring-time" id="time" aria-live="polite">30</div>
-          </div>
-          <div class="booth-ctrl">
-            <button class="btn btn-primary btn-lg" id="rec">● Start speaking</button>
-            <p class="tiny muted" id="booth-status">Uses your microphone. Works best in Chrome or Edge.</p>
-          </div>
-        </div>
-        <div class="booth-side">
-          <div class="card transcript-card">
-            <div class="card-label">Live transcript</div>
-            <p class="transcript" id="transcript"><span class="muted">Your words will appear here as you speak…</span></p>
-          </div>
-          <div class="card report" id="report" hidden>
-            <div class="card-label">Your stage report</div>
-            <div class="report-grid">
-              <div><b id="r-wpm">0</b><span>words / min</span></div>
-              <div><b id="r-words">0</b><span>words</span></div>
-              <div><b id="r-fill">0</b><span>filler words</span></div>
-              <div><b id="r-score">0</b><span>stage score</span></div>
+    <section class="booth" id="booth">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker"><span>01</span>The speaker booth</p>
+          <h2>Your first 30 seconds start <em>here.</em></h2>
+          <p class="lede">Pick a prompt, press record and speak. The booth listens live, then coaches you on pace, filler words and presence. Your audio never leaves this browser.</p>
+        </header>
+        <div class="booth-grid reveal">
+          <div class="booth-stage">
+            <div class="tabs" role="tablist" aria-label="Prompt type">
+              <button data-cat="impromptu" class="on">Impromptu</button>
+              <button data-cat="persuade">Persuade</button>
+              <button data-cat="story">Story</button>
+              <button data-cat="interview">Interview</button>
             </div>
-            <ul class="tips" id="r-tips"></ul>
-            <div class="report-actions">
-              <button class="btn btn-sm btn-ghost" id="r-play">▶ Play back</button>
-              <button class="btn btn-sm btn-ghost" id="r-card">⇩ Save score card</button>
-              <a class="btn btn-sm btn-primary" data-link="community" target="_blank" rel="noopener">Practise with real people</a>
+            <div class="prompt-wrap">
+              <p class="prompt" id="prompt" aria-live="polite">The most underrated skill nobody teaches in college is…</p>
+              <button class="round-btn" id="shuffle" aria-label="New prompt" title="New prompt"><i data-icon="Shuffle" data-size="18"></i></button>
+            </div>
+            <div class="booth-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="ring"/></svg>
+              <canvas id="wave" width="300" height="300" aria-hidden="true"></canvas>
+              <div class="ring-time" id="time" aria-live="polite">30</div>
+            </div>
+            <div class="booth-ctrl">
+              <button class="btn btn-orange btn-lg" id="rec"><i data-icon="Mic" data-size="18"></i><span>Start speaking</span></button>
+              <p class="note" id="booth-status">Uses your microphone. Works best in Chrome or Edge.</p>
             </div>
           </div>
-          <div class="card how" id="how">
-            <div class="card-label">How it scores you</div>
-            <ul>
-              <li><b>Pace:</b> 130–160 words a minute reads as confident.</li>
-              <li><b>Fillers:</b> fewer "um", "like", "basically", "matlab".</li>
-              <li><b>Presence:</b> using most of your 30 seconds.</li>
-            </ul>
+          <div class="booth-side">
+            <div class="panel">
+              <p class="panel-label">Live transcript</p>
+              <p class="transcript" id="transcript"><span class="dim">Your words appear here as you speak.</span></p>
+            </div>
+            <div class="panel report" id="report" hidden>
+              <p class="panel-label">Your stage report</p>
+              <div class="report-grid">
+                <div><b id="r-score">0</b><span>Stage score</span></div>
+                <div><b id="r-wpm">0</b><span>Words / min</span></div>
+                <div><b id="r-words">0</b><span>Words</span></div>
+                <div><b id="r-fill">0</b><span>Fillers</span></div>
+              </div>
+              <ul class="tips" id="r-tips"></ul>
+              <div class="report-actions">
+                <button class="btn btn-ghost-light btn-sm" id="r-play"><i data-icon="Play" data-size="15"></i>Play back</button>
+                <button class="btn btn-ghost-light btn-sm" id="r-card"><i data-icon="Download" data-size="15"></i>Save score card</button>
+                <a class="btn btn-light btn-sm" data-link="community" target="_blank" rel="noopener">Practise with real people</a>
+              </div>
+            </div>
+            <div class="panel how" id="how">
+              <p class="panel-label">How the booth scores you</p>
+              <dl>
+                <div><dt>Pace</dt><dd>130–160 words a minute sounds confident.</dd></div>
+                <div><dt>Fillers</dt><dd>Fewer "um", "like", "basically", "matlab".</dd></div>
+                <div><dt>Presence</dt><dd>Use most of your 30 seconds and land the close.</dd></div>
+              </dl>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ECOSYSTEMS -->
-    <section class="section" id="ecosystems">
-      <div class="section-head reveal">
-        <p class="eyebrow">13 ecosystems, one community</p>
-        <h2>Every way to grow, in one place.</h2>
-        <p class="muted">Filter by who you are. Open any card to see what happens inside and how to join.</p>
-      </div>
-      <div class="filters reveal" role="tablist" aria-label="Filter programs">
-        <button data-filter="all" class="on">All <span>13</span></button>
-        <button data-filter="student">Students</button>
-        <button data-filter="college">Colleges</button>
-        <button data-filter="brand">Brands</button>
-        <button data-filter="founder">Founders</button>
-      </div>
-      <div class="eco-grid" id="eco-grid"></div>
+    <!-- PROGRAMS -->
+    <section class="programs wrap" id="ecosystems">
+      <aside class="prog-side">
+        <div class="sticky">
+          <p class="kicker"><span>02</span>Programs</p>
+          <h2>Thirteen ways <em>to grow.</em></h2>
+          <p class="lede">Filter by who you are, then open any program to see what happens inside and how to join.</p>
+          <div class="filters" role="tablist" aria-label="Filter programs">
+            <button data-filter="all" class="on">Everyone <span>13</span></button>
+            <button data-filter="student">Students <span></span></button>
+            <button data-filter="college">Colleges <span></span></button>
+            <button data-filter="brand">Brands <span></span></button>
+            <button data-filter="founder">Founders <span></span></button>
+          </div>
+        </div>
+      </aside>
+      <ol class="prog-list" id="eco-list"></ol>
     </section>
 
     <!-- QUIZ -->
-    <section class="section quiz-sec" id="circle">
-      <div class="quiz card reveal">
+    <section class="quiz-sec wrap" id="circle">
+      <div class="quiz reveal">
         <div class="quiz-left">
-          <p class="eyebrow">Find your circle</p>
-          <h2>Not sure where to start?</h2>
-          <p class="muted">Three questions. Fifteen seconds. We'll match you to the circles that fit.</p>
-          <div class="quiz-dots" id="quiz-dots"><span></span><span></span><span></span></div>
+          <p class="kicker"><span>03</span>Find your circle</p>
+          <h2>Not sure where <em>to start?</em></h2>
+          <p class="lede">Three questions, fifteen seconds. We'll point you to the circles that fit.</p>
+          <p class="quiz-step" id="quiz-step">Question 1 of 3</p>
+          <div class="quiz-bar"><span id="quiz-bar"></span></div>
         </div>
         <div class="quiz-right" id="quiz" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- LADDER -->
-    <section class="section" id="journey">
-      <div class="section-head reveal">
-        <p class="eyebrow">The growth ladder</p>
-        <h2>From the back row to the front of the room.</h2>
-        <p class="muted">Every member climbs the same five steps. Streaks, certificates and credentials mark each one.</p>
-      </div>
-      <ol class="ladder" id="ladder"></ol>
+    <!-- LADDER (3D stairs) -->
+    <section class="ladder-sec wrap" id="journey">
+      <header class="sec-head reveal">
+        <p class="kicker"><span>04</span>The growth ladder</p>
+        <h2>From the back row to the <em>front of the room.</em></h2>
+        <p class="lede">Every member climbs the same five steps. Streaks, certificates and credentials mark each one.</p>
+      </header>
+      <ol class="stairs" id="ladder"></ol>
     </section>
 
     <!-- COLLEGES -->
-    <section class="section audience" id="colleges">
-      <div class="section-head reveal">
-        <p class="eyebrow">For colleges & institutions</p>
-        <h2>Launch an official InteractUp chapter on your campus.</h2>
-        <p class="muted">Give students a stage, a national network and real projects, without building any of it yourself.</p>
-      </div>
-      <div class="benefit-grid" id="benefits"></div>
+    <section class="colleges wrap" id="colleges">
+      <header class="sec-head reveal">
+        <p class="kicker"><span>05</span>For colleges</p>
+        <h2>Launch an official InteractUp chapter <em>on your campus.</em></h2>
+        <p class="lede">Give students a stage, a national network and real projects, without building any of it yourself.</p>
+      </header>
+      <div class="benefits reveal" id="benefits"></div>
 
-      <div class="immersion card reveal" id="estimator">
+      <div class="immersion reveal" id="estimator">
         <div class="imm-info">
-          <p class="eyebrow">Flagship · University Immersion Program</p>
-          <h3>New Delhi, as a classroom.</h3>
-          <p class="muted">Customisable, multi-day immersion programmes where students learn leadership by doing it, in the field.</p>
+          <p class="imm-label">Flagship · University Immersion Program</p>
+          <h3>New Delhi, <em>as a classroom.</em></h3>
+          <p>Customisable, multi-day immersion programmes where students learn leadership by doing it, in the field.</p>
           <dl class="facts">
-            <div><dt>Duration</dt><dd>2–7 days, flexible</dd></div>
+            <div><dt>Duration</dt><dd>2–7 days</dd></div>
             <div><dt>Cohort</dt><dd>20+ students</dd></div>
             <div><dt>Location</dt><dd>New Delhi</dd></div>
             <div><dt>From</dt><dd>₹3,000 / student / day</dd></div>
@@ -201,128 +244,135 @@
           <ol class="cycle" id="cycle"></ol>
         </div>
         <div class="imm-calc">
-          <div class="card-label">Cohort estimator</div>
+          <p class="panel-label dark">Cohort estimator</p>
           <label class="range"><span>Students <b id="e-students-v">40</b></span><input type="range" id="e-students" min="20" max="200" step="5" value="40" /></label>
           <label class="range"><span>Days <b id="e-days-v">3</b></span><input type="range" id="e-days" min="2" max="7" step="1" value="3" /></label>
           <div class="est-out">
-            <span class="muted tiny">Indicative starting investment</span>
+            <span>Indicative starting investment</span>
             <b id="e-total">₹3,60,000</b>
-            <span class="muted tiny" id="e-per">₹9,000 per student for the full programme</span>
+            <span id="e-per">₹9,000 per student for the full programme</span>
           </div>
-          <a class="btn btn-primary" id="e-cta" target="_blank" rel="noopener">Request a proposal</a>
-          <p class="tiny muted">Starting rate as published by InteractUp. Final proposals depend on itinerary.</p>
+          <a class="btn btn-dark" id="e-cta" target="_blank" rel="noopener">Request a proposal <i data-icon="ArrowUpRight" data-size="16"></i></a>
+          <p class="note dark">Starting rate as published by InteractUp. Final proposals depend on the itinerary.</p>
         </div>
       </div>
     </section>
 
     <!-- PARTNERS -->
-    <section class="section audience" id="partners">
-      <div class="section-head reveal">
-        <p class="eyebrow">For companies, brands & partners</p>
-        <h2>A trained youth network, on the ground in your cities.</h2>
-        <p class="muted">InteractUp members run field audits, research and activations for brands, and learn real work while they do it.</p>
-      </div>
+    <section class="partners wrap" id="partners">
+      <header class="sec-head reveal">
+        <p class="kicker"><span>06</span>For brands &amp; partners</p>
+        <h2>A trained youth network, <em>on the ground in your cities.</em></h2>
+        <p class="lede">InteractUp members run field audits, research and activations for brands, and learn real work while they do it.</p>
+      </header>
       <div class="partner-wrap reveal">
-        <div class="builder card">
-          <div class="card-label">Partnership brief builder</div>
-          <p class="step-q">1. What do you need?</p>
-          <div class="chips" id="p-tracks"></div>
-          <p class="step-q">2. Where?</p>
-          <div class="chips" id="p-cities"></div>
-          <p class="step-q">3. Your organisation</p>
-          <input class="input" id="p-org" placeholder="Company or brand name" maxlength="60" />
-          <div class="brief" id="p-brief" aria-live="polite"></div>
-          <a class="btn btn-primary" id="p-send" target="_blank" rel="noopener">Send brief on WhatsApp</a>
+        <div>
+          <p class="step-q">1. Choose what you need</p>
+          <div class="track-list" id="track-list"></div>
         </div>
-        <div class="track-list" id="track-list"></div>
+        <div class="letter">
+          <p class="step-q">2. Where, and who you are</p>
+          <div class="chips" id="p-cities"></div>
+          <input class="input" id="p-org" placeholder="Company or brand name" maxlength="60" aria-label="Company or brand name" />
+          <div class="brief-doc">
+            <p class="brief-meta"><span>To</span>InteractUp partnerships team</p>
+            <p class="brief-meta"><span>Re</span>Partnership brief</p>
+            <p class="brief" id="p-brief" aria-live="polite"></p>
+          </div>
+          <a class="btn btn-dark" id="p-send" target="_blank" rel="noopener">Send brief on WhatsApp <i data-icon="ArrowUpRight" data-size="16"></i></a>
+        </div>
       </div>
     </section>
 
     <!-- FOUNDERS -->
-    <section class="section audience founders" id="founders">
-      <div class="section-head reveal">
-        <p class="eyebrow">For founders & aspiring entrepreneurs</p>
-        <h2>From idea, to pitch, to people who back it.</h2>
+    <section class="founders wrap" id="founders">
+      <header class="sec-head reveal">
+        <p class="kicker"><span>07</span>For founders</p>
+        <h2>From idea, to pitch, <em>to people who back it.</em></h2>
+      </header>
+      <div class="founder-cols reveal">
+        <article><span class="num">i.</span><h3>Blueprint Syndicate</h3><p>Turn a problem into a business model and a prototype plan, with peers who push back.</p></article>
+        <article><span class="num">ii.</span><h3>Start-Up Group</h3><p>Pitch arenas, funding expos, VC pathways and co-founder matching.</p></article>
+        <article><span class="num">iii.</span><h3>Mind Nutrients</h3><p>Invite-only circles on valuations, AI and business strategy.</p><a class="text-link" data-link="nutrients" target="_blank" rel="noopener">Apply for an invite <i data-icon="ArrowRight" data-size="15"></i></a></article>
       </div>
-      <div class="founder-grid reveal">
-        <article class="card fcard"><span class="f-n">01</span><h3>Blueprint Syndicate</h3><p class="muted">Turn a problem into a business model and a prototype plan, with peers who push back.</p></article>
-        <article class="card fcard"><span class="f-n">02</span><h3>Start-Up Group</h3><p class="muted">Pitch arenas, funding expos, VC pathways and co-founder matching.</p></article>
-        <article class="card fcard"><span class="f-n">03</span><h3>Mind Nutrients</h3><p class="muted">Invite-only circles on valuations, AI and strategy.</p><a class="link" data-link="nutrients" target="_blank" rel="noopener">Apply for an invite →</a></article>
-        <article class="card fcard accent"><h3>Looking for a co-founder?</h3><p>Submit your pitch deck. InteractUp matches founders with builders from its network.</p><a class="btn btn-primary" data-link="pitch" target="_blank" rel="noopener">Submit pitch deck</a></article>
+      <div class="founder-cta reveal">
+        <p>Looking for a co-founder? <em>Submit your pitch deck</em> and InteractUp will match you with builders from its network.</p>
+        <a class="btn btn-dark" data-link="pitch" target="_blank" rel="noopener">Submit pitch deck <i data-icon="ArrowUpRight" data-size="16"></i></a>
       </div>
     </section>
 
     <!-- RHYTHM -->
-    <section class="section" id="rhythm">
-      <div class="section-head reveal">
-        <p class="eyebrow">The InteractUp rhythm</p>
-        <h2>There's always a stage open.</h2>
-      </div>
+    <section class="rhythm-sec wrap" id="rhythm">
+      <header class="sec-head reveal">
+        <p class="kicker"><span>08</span>The InteractUp rhythm</p>
+        <h2>There's always <em>a stage open.</em></h2>
+      </header>
       <div class="rhythm reveal" id="rhythm-grid"></div>
     </section>
 
     <!-- VERIFY -->
-    <section class="section verify-sec" id="verify">
-      <div class="verify card reveal">
+    <section class="verify-sec wrap" id="verify">
+      <div class="verify reveal">
         <div>
-          <p class="eyebrow">For HR teams & colleges</p>
+          <p class="kicker"><span>09</span>For recruiters &amp; colleges</p>
           <h3>Verify an InteractUp certificate</h3>
-          <p class="muted">Every certificate carries an ID like <code>IU-CERT-2026-0001</code>. Check the format here, then confirm it with the InteractUp team in one tap.</p>
+          <p class="lede">Every certificate carries an ID like <code>IU-CERT-2026-0001</code>. Check the format here, then confirm it with the team in one tap.</p>
         </div>
         <form class="verify-form" id="verify-form">
           <label class="sr" for="cert">Certificate ID</label>
-          <input class="input mono" id="cert" placeholder="IU-CERT-2026-0001" maxlength="20" autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Check</button>
-          <p class="tiny" id="verify-out" aria-live="polite"></p>
+          <input class="input" id="cert" placeholder="IU-CERT-2026-0001" maxlength="20" autocomplete="off" />
+          <button class="btn btn-dark" type="submit">Check</button>
+          <p class="note" id="verify-out" aria-live="polite"></p>
         </form>
       </div>
     </section>
 
     <!-- FINAL CTA -->
-    <section class="final reveal">
-      <h2>The stage is free.<br /><span class="grad">Your turn.</span></h2>
-      <p class="muted">Join 6,000+ members on the official InteractUp WhatsApp community.</p>
-      <div class="hero-ctas center">
-        <a class="btn btn-primary btn-lg" data-link="community" target="_blank" rel="noopener">Join the community</a>
-        <button class="btn btn-ghost btn-lg" id="volunteer">Volunteer with us</button>
+    <section class="final">
+      <div class="final-inner reveal">
+        <img class="final-mark" src="/mark-light.svg" alt="" width="104" height="120" />
+        <h2>The stage is free.<br /><em>Your turn.</em></h2>
+        <p>Join 6,000+ members on the official InteractUp WhatsApp community.</p>
+        <div class="hero-ctas center">
+          <a class="btn btn-orange btn-lg" data-link="community" target="_blank" rel="noopener">Join the community</a>
+          <button class="btn btn-ghost-light btn-lg" id="volunteer">Volunteer with us</button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="foot-grid">
+    <div class="foot-grid wrap">
       <div>
-        <a class="brand" href="#top"><img src="/mark.png" alt="" width="34" height="29" /><span>Interact<b>Up</b></span></a>
-        <p class="muted tiny">A free national public speaking, debate and leadership community for students, professionals and founders.</p>
+        <a class="brand light" href="#top"><img class="brand-mark" src="/mark-light.svg" alt="" width="31" height="36" /><span class="brand-word">Interact<b>Up</b></span></a>
+        <p class="foot-about">A free national public speaking, debate and leadership community for students, professionals and founders.</p>
       </div>
-      <div><h4>Explore</h4><a href="#booth">Speak Booth</a><a href="#ecosystems">Programs</a><a href="#circle">Find your circle</a><a href="#journey">Growth ladder</a></div>
-      <div><h4>Work with us</h4><a href="#colleges">Colleges</a><a href="#estimator">Immersion</a><a href="#partners">Brands & partners</a><a href="#founders">Founders</a></div>
+      <div><h4>Explore</h4><a href="#booth">Speaker booth</a><a href="#ecosystems">Programs</a><a href="#circle">Find your circle</a><a href="#journey">Growth ladder</a></div>
+      <div><h4>Work with us</h4><a href="#colleges">Colleges</a><a href="#estimator">Immersion</a><a href="#partners">Brands &amp; partners</a><a href="#founders">Founders</a></div>
       <div><h4>Contact</h4><a data-link="team" target="_blank" rel="noopener" id="foot-phone">WhatsApp</a><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a><a data-link="instagram" target="_blank" rel="noopener">Instagram</a><a data-link="community" target="_blank" rel="noopener">Community group</a></div>
     </div>
-    <p class="tiny muted disclaimer">Concept redesign built for the InteractUp Nexus National Hackathon 2026 by Rohit Yadav. Content sourced from <a data-link="official" target="_blank" rel="noopener">interactup.in</a>. Not the official InteractUp website.</p>
+    <p class="disclaimer wrap">Concept redesign built for the InteractUp Nexus National Hackathon 2026 by Rohit Yadav. Content sourced from <a data-link="official" target="_blank" rel="noopener">interactup.in</a>. Not the official InteractUp website.</p>
   </footer>
 
-  <!-- Drawer -->
   <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
-    <div class="drawer-bg" data-close></div>
+    <div class="scrim" data-close></div>
     <div class="drawer-panel">
-      <button class="icon-btn drawer-x" data-close aria-label="Close">✕</button>
+      <button class="round-btn drawer-x" data-close aria-label="Close"><i data-icon="X" data-size="18"></i></button>
       <div id="drawer-body"></div>
     </div>
   </div>
 
-  <!-- Command palette -->
-  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Quick search" hidden>
-    <div class="drawer-bg" data-close></div>
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search" hidden>
+    <div class="scrim" data-close></div>
     <div class="palette-box">
-      <input class="input" id="palette-input" placeholder="Jump to a program, tool or section…" autocomplete="off" />
+      <div class="palette-in"><i data-icon="Search" data-size="18"></i><input id="palette-input" placeholder="Jump to a program, tool or section" autocomplete="off" /></div>
       <ul id="palette-list" role="listbox"></ul>
-      <p class="tiny muted palette-foot">↑ ↓ to move · Enter to open · Esc to close</p>
+      <p class="palette-foot">↑ ↓ to move · Enter to open · Esc to close</p>
     </div>
   </div>
 
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#booth">Speak Booth</a><a href="#ecosystems">Programs</a><a href="#circle">Find your circle</a><a href="#colleges">Colleges</a><a href="#partners">Partners</a><a href="#founders">Founders</a>
+    <a href="#booth">Speaker booth</a><a href="#ecosystems">Programs</a><a href="#circle">Find your circle</a><a href="#colleges">Colleges</a><a href="#partners">Partners</a><a href="#founders">Founders</a>
   </div>
 
   <script type="module" src="/src/main.js"></script>

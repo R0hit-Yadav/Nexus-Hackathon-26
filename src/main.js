@@ -2,7 +2,9 @@ import {
   LINKS, wa, ECOSYSTEMS, PERSONAS, QUIZ, LADDER, CHAPTER_BENEFITS, PEDAGOGY,
   LIVE_TRACKS, CITIES, RHYTHM, FORMATS,
 } from './data.js';
+import { icon, hydrateIcons } from './icons.js';
 import { initBooth, getMic } from './booth.js';
+import { runIntro } from './intro.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -28,90 +30,113 @@ function toast(msg) {
   setTimeout(() => t.remove(), 3200);
 }
 
-// ---------- static links ----------
+hydrateIcons();
 $$('[data-link]').forEach((a) => { a.href = linkFor(a.dataset.link); });
 $('#foot-phone').textContent = `WhatsApp ${LINKS.phoneDisplay}`;
 
-// ---------- orb + hero mic ----------
-let orbApi = null;
-const orb = { setLevel: (v) => orbApi?.setLevel(v) };
-const loadOrb = () => import('./orb.js').then((m) => { orbApi = m.createOrb($('#orb')); });
-('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(loadOrb);
+// ---------- 3D hero (loaded in parallel with the intro) ----------
+let hero = null, heroReady = false;
+const orb = { setLevel: (v) => hero?.setLevel(v) };
+const heroLoad = import('./hero3d.js').then((m) => { hero = m.createHero3D($('#hero3d')); if (heroReady) hero.enter(); });
+
+// hero entrance order
+[$('.persona'), $('#hero-eyebrow'), $('#hero-title'), $('#hero-sub'), $('.hero-ctas'), $('.mic-btn'), $('.stats')]
+  .forEach((el, i) => { el.dataset.in = ''; el.style.setProperty('--d', i); });
+
+runIntro(() => {
+  heroReady = true;
+  hero?.enter();
+  $$('[data-count]').forEach((el, i) => setTimeout(() => countUp(el), 300 + i * 120));
+});
+
+// ---------- hero mic ----------
 let heroMic = false;
 $('#orb-mic').addEventListener('click', async () => {
-  const btn = $('#orb-mic');
-  if (heroMic) { heroMic = false; btn.classList.remove('on'); btn.lastChild.textContent = ' Tap and speak: the stage listens'; orb.setLevel(0); return; }
+  const btn = $('#orb-mic'), label = $('.mic-txt b', btn);
+  if (heroMic) { heroMic = false; btn.setAttribute('aria-pressed', 'false'); label.textContent = 'Speak to the logo'; orb.setLevel(0); return; }
   try {
     const mic = await getMic();
     if (mic.ctx.state === 'suspended') await mic.ctx.resume();
-    heroMic = true; btn.classList.add('on'); btn.lastChild.textContent = ' Listening… say something (tap to stop)';
-    const loop = () => { if (!heroMic) return; orb.setLevel(mic.level() * 1.4); requestAnimationFrame(loop); };
+    await heroLoad;
+    heroMic = true; btn.setAttribute('aria-pressed', 'true'); label.textContent = 'Listening… tap to stop';
+    const loop = () => { if (!heroMic) return; orb.setLevel(mic.level() * 1.5); requestAnimationFrame(loop); };
     loop();
-  } catch { toast('Microphone blocked: allow it to make the stage react'); }
+  } catch { toast('Microphone blocked. Allow it to make the logo react.'); }
 });
 
 // ---------- persona ----------
-const setPersona = (key) => {
+const setPersona = (key, filter = true) => {
   const p = PERSONAS[key];
   $$('.persona button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.persona === key)));
   $('#hero-eyebrow').textContent = p.eyebrow;
   const title = $('#hero-title');
-  title.innerHTML = `<span>${p.title[0]}</span><span class="grad">${p.title[1]}</span>`;
+  title.innerHTML = `<span>${p.title[0]}</span><em>${p.title[1]}</em>`;
   title.classList.remove('swap'); void title.offsetWidth; title.classList.add('swap');
   $('#hero-sub').textContent = p.sub;
   const set = (el, c) => {
     el.textContent = c.text;
     const ext = !c.href.startsWith('#');
     el.href = ext ? linkFor(c.href) : c.href;
-    if (ext) { el.target = '_blank'; el.rel = 'noopener'; } else { el.removeAttribute('target'); }
+    if (ext) { el.target = '_blank'; el.rel = 'noopener'; } else el.removeAttribute('target');
   };
   set($('#hero-primary'), p.primary);
   set($('#hero-secondary'), p.secondary);
-  applyFilter(key);
+  if (filter) applyFilter(key);
   try { localStorage.setItem('iu-persona', key); } catch {}
 };
 $$('.persona button').forEach((b) => b.addEventListener('click', () => setPersona(b.dataset.persona)));
 
 // ---------- counters ----------
-const countUp = (el) => {
-  const to = +el.dataset.count, t0 = performance.now(), dur = 1600;
+function countUp(el) {
+  const to = +el.dataset.count, t0 = performance.now(), dur = 1500;
   const step = (now) => {
     const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
     el.textContent = Math.round(to * e).toLocaleString('en-IN');
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
-};
-$$('[data-count]').forEach((el) => setTimeout(() => countUp(el), 400));
+}
 
-// ---------- marquee ----------
-const mq = FORMATS.map((f) => `<span>${f}</span>`).join('');
-$('#marquee').innerHTML = mq + mq;
+// ---------- 3D drum of formats ----------
+{
+  const drum = $('#drum'), n = FORMATS.length, step = 360 / n;
+  drum.innerHTML = FORMATS.map((f, i) => `<span class="drum-face" style="transform: rotateX(${-i * step}deg) translateZ(var(--z))">${f}</span>`).join('');
+  const fit = () => {
+    const h = drum.getBoundingClientRect().height;
+    drum.style.setProperty('--z', `${h / 2 / Math.tan(Math.PI / n)}px`);
+    drum.style.transformOrigin = `50% 50% -${0}px`;
+  };
+  fit(); addEventListener('resize', fit);
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    i++;
+    drum.style.transform = `translateZ(calc(var(--z) * -1)) rotateX(${i * step}deg)`;
+  }, 1900);
+  drum.style.transform = 'translateZ(calc(var(--z) * -1)) rotateX(0deg)';
+}
 
-// ---------- ecosystems ----------
-const grid = $('#eco-grid');
-grid.innerHTML = ECOSYSTEMS.map((e) => `
-  <button class="eco reveal" data-id="${e.id}" data-who="${e.who.join(' ')}" aria-haspopup="dialog">
-    <div class="eco-top"><span class="eco-icon" aria-hidden="true">${e.icon}</span><span class="eco-tag">${e.tag}</span></div>
-    <h3>${e.name}</h3>
-    <p>${e.line}</p>
-    <span class="eco-more">Open →</span>
-  </button>`).join('');
-
+// ---------- programs index ----------
+const list = $('#eco-list');
+list.innerHTML = ECOSYSTEMS.map((e, i) => `
+  <li data-who="${e.who.join(' ')}" class="reveal" style="transition-delay:${(i % 6) * 50}ms">
+    <button class="prog-row" data-id="${e.id}" aria-haspopup="dialog">
+      <span class="pr-n">${String(i + 1).padStart(2, '0')}</span>
+      <span class="pr-ic">${icon(e.icon, 22)}</span>
+      <span class="pr-main"><b>${e.name}</b><span>${e.line}</span></span>
+      <span class="pr-tag">${e.tag}</span>
+      <span class="pr-go">${icon('ArrowUpRight', 22)}</span>
+    </button>
+  </li>`).join('');
+$$('.filters button').forEach((b) => {
+  const f = b.dataset.filter;
+  if (f !== 'all') $('span', b).textContent = ECOSYSTEMS.filter((e) => e.who.includes(f)).length;
+});
 function applyFilter(f) {
   $$('.filters button').forEach((b) => b.classList.toggle('on', b.dataset.filter === f));
-  $$('.eco', grid).forEach((c) => c.classList.toggle('hide', f !== 'all' && !c.dataset.who.split(' ').includes(f)));
+  $$('li', list).forEach((li) => li.classList.toggle('hide', f !== 'all' && !li.dataset.who.split(' ').includes(f)));
 }
 $$('.filters button').forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
-
-// tilt + glow on cards
-grid.addEventListener('pointermove', (e) => {
-  const c = e.target.closest('.eco'); if (!c) return;
-  const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-  c.style.setProperty('--x', `${x * 100}%`); c.style.setProperty('--y', `${y * 100}%`);
-  c.style.transform = `perspective(800px) rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 6}deg)`;
-});
-grid.addEventListener('pointerout', (e) => { const c = e.target.closest('.eco'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
 
 const ctaFor = (e) => ({
   community: ['Join on WhatsApp', LINKS.whatsappCommunity],
@@ -128,37 +153,38 @@ const openDrawer = (id) => {
   const [cta, href] = ctaFor(e);
   const whoLabel = e.who.map((w) => PERSONAS[w].label + 's').join(', ');
   $('#drawer-body').innerHTML = `
-    <div class="d-icon" aria-hidden="true">${e.icon}</div>
-    <p class="eyebrow">${e.tag}</p>
+    <div class="d-ic">${icon(e.icon, 32, 1.5)}</div>
+    <p class="d-tag">${e.tag}</p>
     <h3 id="d-title">${e.name}</h3>
-    <p>${e.detail}</p>
+    <p class="d-body">${e.detail}</p>
     <dl class="d-meta"><div><dt>Best for</dt><dd>${whoLabel}</dd></div><div><dt>Format</dt><dd>${e.format}</dd></div><div><dt>Cost</dt><dd>Free for members</dd></div><div><dt>Join via</dt><dd>${e.cta === 'pitch' || e.cta === 'nutrients' ? 'Application form' : 'WhatsApp'}</dd></div></dl>
-    <a class="btn btn-primary btn-lg" href="${href}" target="_blank" rel="noopener">${cta}</a>`;
+    <a class="btn btn-dark btn-lg" href="${href}" target="_blank" rel="noopener">${cta} ${icon('ArrowUpRight', 18)}</a>`;
   lastFocus = document.activeElement;
   drawer.hidden = false;
   document.body.style.overflow = 'hidden';
   $('.drawer-x', drawer).focus();
 };
 const closeDrawer = () => { drawer.hidden = true; document.body.style.overflow = ''; lastFocus?.focus(); };
-grid.addEventListener('click', (e) => { const c = e.target.closest('.eco'); if (c) openDrawer(c.dataset.id); });
+list.addEventListener('click', (e) => { const c = e.target.closest('.prog-row'); if (c) openDrawer(c.dataset.id); });
 drawer.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeDrawer(); });
 
 // ---------- quiz ----------
 const quizEl = $('#quiz');
 let qi = 0, tally = {};
 const renderQuiz = () => {
-  $$('#quiz-dots span').forEach((d, i) => d.classList.toggle('on', i <= qi));
+  $('#quiz-bar').style.width = `${(Math.min(qi, QUIZ.length) / QUIZ.length) * 100}%`;
+  $('#quiz-step').textContent = qi < QUIZ.length ? `Question ${qi + 1} of ${QUIZ.length}` : 'Your matches';
   if (qi < QUIZ.length) {
     const q = QUIZ[qi];
-    quizEl.innerHTML = `<p class="quiz-q">${q.q}</p><div class="quiz-opts">${q.a.map((a, i) => `<button data-i="${i}" style="animation-delay:${i * 60}ms">${a.t}</button>`).join('')}</div>`;
+    quizEl.innerHTML = `<p class="quiz-q">${q.q}</p><div class="quiz-opts">${q.a.map((a, i) => `<button data-i="${i}" style="animation-delay:${i * 60}ms">${a.t}${icon('ArrowRight', 18)}</button>`).join('')}</div>`;
     return;
   }
   const max = Math.max(...Object.values(tally));
   const top = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  quizEl.innerHTML = `<p class="quiz-q">Your circles</p><div class="quiz-res">${top.map(([id, s]) => {
+  quizEl.innerHTML = `<p class="quiz-q">Start with these circles</p><div class="quiz-res">${top.map(([id, s]) => {
     const e = ECOSYSTEMS.find((x) => x.id === id);
-    return `<button class="res-card" data-id="${id}"><span class="eco-icon">${e.icon}</span><div><b>${e.name}</b><span>${e.line}</span></div><span class="res-match">${Math.round((s / max) * 100)}%</span></button>`;
-  }).join('')}<button class="btn btn-ghost btn-sm" id="quiz-again" style="justify-self:start">↺ Retake</button></div>`;
+    return `<button class="res-card" data-id="${id}"><span class="pr-ic">${icon(e.icon, 20)}</span><span><b>${e.name}</b><span class="l">${e.line}</span></span><span class="res-match">${Math.round((s / max) * 100)}%</span></button>`;
+  }).join('')}</div><button class="quiz-again" id="quiz-again">${icon('RotateCcw', 15)} Retake the quiz</button>`;
 };
 quizEl.addEventListener('click', (e) => {
   const opt = e.target.closest('.quiz-opts button');
@@ -172,11 +198,11 @@ quizEl.addEventListener('click', (e) => {
 });
 renderQuiz();
 
-// ---------- ladder ----------
-$('#ladder').innerHTML = LADDER.map((l, i) => `<li class="reveal" style="--i:${i};transition-delay:${i * 90}ms"><span class="lvl">LEVEL ${l.lvl}</span><h3>${l.name}</h3><p>${l.what}</p><span class="unlock">Unlocks: ${l.unlock}</span></li>`).join('');
+// ---------- ladder (3D stairs) ----------
+$('#ladder').innerHTML = LADDER.map((l, i) => `<li class="step" style="--i:${i}"><div class="step-front"><span class="lvl">${l.lvl}</span><h3>${l.name}</h3><p>${l.what}</p><span class="unlock">Unlocks: ${l.unlock}</span></div></li>`).join('');
 
 // ---------- colleges ----------
-$('#benefits').innerHTML = CHAPTER_BENEFITS.map((b, i) => `<div class="card benefit reveal" style="transition-delay:${(i % 3) * 80}ms"><div class="b-icon" aria-hidden="true">${b.icon}</div><h4>${b.t}</h4><p>${b.d}</p></div>`).join('');
+$('#benefits').innerHTML = CHAPTER_BENEFITS.map((b) => `<div class="benefit"><div class="b-ic">${icon(b.icon, 28, 1.5)}</div><h4>${b.t}</h4><p>${b.d}</p></div>`).join('');
 $('#cycle').innerHTML = PEDAGOGY.map((p) => `<li><b>${p.t}</b>${p.d}</li>`).join('');
 
 const RATE = 3000;
@@ -194,28 +220,28 @@ $('#e-students').addEventListener('input', est); $('#e-days').addEventListener('
 
 // ---------- partners ----------
 const picked = { tracks: new Set(['research']), cities: new Set(['Delhi NCR']) };
-$('#p-tracks').innerHTML = LIVE_TRACKS.map((t) => `<button data-t="${t.id}" aria-pressed="false">${t.t}</button>`).join('');
+$('#track-list').innerHTML = LIVE_TRACKS.map((t) => `<button class="track" data-t="${t.id}" aria-pressed="false"><span class="t-ic">${icon(t.icon, 20)}</span><span><b>${t.t}</b><span class="d">${t.d}</span></span><span class="t-check">${icon('Check', 14, 2.5)}</span></button>`).join('');
 $('#p-cities').innerHTML = CITIES.map((c) => `<button data-c="${c}" aria-pressed="false">${c}</button>`).join('');
-$('#track-list').innerHTML = LIVE_TRACKS.map((t, i) => `<button class="track" data-t="${t.id}" aria-pressed="false"><span class="track-n">0${i + 1}</span><div><b>${t.t}</b><span>${t.d}</span></div></button>`).join('');
 const brief = () => {
-  $$('#p-tracks button').forEach((b) => { const on = picked.tracks.has(b.dataset.t); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  $$('#p-cities button').forEach((b) => { const on = picked.cities.has(b.dataset.c); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   $$('#track-list .track').forEach((t) => { const on = picked.tracks.has(t.dataset.t); t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); });
+  $$('#p-cities button').forEach((b) => { const on = picked.cities.has(b.dataset.c); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   const org = $('#p-org').value.trim() || 'Our organisation';
   const tr = LIVE_TRACKS.filter((t) => picked.tracks.has(t.id)).map((t) => t.t.toLowerCase());
   const cs = [...picked.cities];
-  const text = tr.length && cs.length
-    ? `${org} would like to partner with InteractUp on ${tr.join(', ')} in ${cs.join(', ')}. Please share scope, timelines and next steps.`
-    : 'Pick at least one service and one city to build your brief.';
+  const ok = tr.length && cs.length;
+  const fmt = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
+  const text = ok
+    ? `${org} would like to partner with InteractUp on ${fmt(tr)} in ${fmt(cs)}. Please share scope, timelines and next steps.`
+    : 'Choose at least one service and one city to write your brief.';
   $('#p-brief').textContent = text;
   const btn = $('#p-send');
-  btn.href = tr.length && cs.length ? wa(`Hi InteractUp! ${text}`) : '#';
-  btn.toggleAttribute('aria-disabled', !(tr.length && cs.length));
-  btn.style.opacity = tr.length && cs.length ? 1 : 0.5;
+  btn.href = ok ? wa(`Hi InteractUp! ${text}`) : '#';
+  btn.toggleAttribute('aria-disabled', !ok);
+  btn.style.opacity = ok ? 1 : 0.45;
 };
-$('#p-tracks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const s = picked.tracks; s.has(b.dataset.t) ? s.delete(b.dataset.t) : s.add(b.dataset.t); brief(); });
-$('#p-cities').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const s = picked.cities; s.has(b.dataset.c) ? s.delete(b.dataset.c) : s.add(b.dataset.c); brief(); });
-$('#track-list').addEventListener('click', (e) => { const b = e.target.closest('.track'); if (!b) return; const s = picked.tracks; s.has(b.dataset.t) ? s.delete(b.dataset.t) : s.add(b.dataset.t); brief(); });
+const toggle = (set, v) => (set.has(v) ? set.delete(v) : set.add(v));
+$('#track-list').addEventListener('click', (e) => { const b = e.target.closest('.track'); if (b) { toggle(picked.tracks, b.dataset.t); brief(); } });
+$('#p-cities').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { toggle(picked.cities, b.dataset.c); brief(); } });
 $('#p-org').addEventListener('input', brief);
 $('#p-send').addEventListener('click', (e) => { if ($('#p-send').hasAttribute('aria-disabled')) e.preventDefault(); });
 brief();
@@ -229,15 +255,14 @@ $('#verify-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const id = $('#cert').value.trim(), out = $('#verify-out');
   if (/^IU-CERT-20\d{2}-\d{4}$/.test(id)) {
-    out.className = 'tiny ok';
-    out.innerHTML = `Valid format. <a class="link" href="${wa(`Hi InteractUp! Please verify certificate ID ${id}.`)}" target="_blank" rel="noopener">Confirm ${id} with InteractUp →</a>`;
+    out.className = 'note ok';
+    out.innerHTML = `Valid format. <a href="${wa(`Hi InteractUp! Please verify certificate ID ${id}.`)}" target="_blank" rel="noopener">Confirm ${id} with InteractUp</a>`;
   } else {
-    out.className = 'tiny bad';
+    out.className = 'note bad';
     out.textContent = 'That does not look like an InteractUp certificate ID. Expected format: IU-CERT-YYYY-NNNN.';
   }
 });
 
-// ---------- volunteer ----------
 $('#volunteer').addEventListener('click', () => window.open(wa('Hi InteractUp! I would like to apply for volunteering with the NGO.'), '_blank', 'noopener'));
 
 // ---------- booth ----------
@@ -245,24 +270,19 @@ initBooth({ onLevel: (v) => orb.setLevel(v), toast });
 
 // ---------- reveal on scroll ----------
 const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-$$('.reveal').forEach((el) => io.observe(el));
+$$('.reveal, .stairs').forEach((el) => io.observe(el));
 
-// ---------- nav: progress, active link, spotlight ----------
-const prog = $('#progress');
+// ---------- nav ----------
+const nav = $('#nav');
 const sections = $$('.nav-links a').map((a) => [a, $(a.getAttribute('href'))]);
-addEventListener('scroll', () => {
-  const h = document.documentElement;
-  prog.style.width = `${(h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100}%`;
+const onScroll = () => {
+  nav.classList.toggle('solid', scrollY > 30);
   let cur = null;
   for (const [a, s] of sections) if (s && s.getBoundingClientRect().top < 200) cur = a;
   sections.forEach(([a]) => a.classList.toggle('active', a === cur));
-}, { passive: true });
-addEventListener('pointermove', (e) => {
-  document.body.style.setProperty('--mx', `${e.clientX}px`);
-  document.body.style.setProperty('--my', `${e.clientY}px`);
-}, { passive: true });
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-// ---------- mobile menu ----------
 const burger = $('#burger'), menu = $('#mobile-menu');
 burger.addEventListener('click', () => { const open = menu.hidden; menu.hidden = !open; burger.setAttribute('aria-expanded', open); });
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) { menu.hidden = true; burger.setAttribute('aria-expanded', 'false'); } });
@@ -274,12 +294,12 @@ const ITEMS = [
   { t: 'Estimate an immersion cohort', k: 'Tool', go: '#estimator' },
   { t: 'Build a partnership brief', k: 'Tool', go: '#partners' },
   { t: 'Verify a certificate', k: 'Tool', go: '#verify' },
-  { t: 'All 13 ecosystems', k: 'Section', go: '#ecosystems' },
+  { t: 'All 13 programs', k: 'Section', go: '#ecosystems' },
   { t: 'Growth ladder', k: 'Section', go: '#journey' },
   { t: 'For colleges', k: 'Section', go: '#colleges' },
   { t: 'For founders', k: 'Section', go: '#founders' },
   { t: 'The InteractUp rhythm', k: 'Section', go: '#rhythm' },
-  ...ECOSYSTEMS.map((e) => ({ t: `${e.icon}  ${e.name}`, k: 'Program', open: e.id })),
+  ...ECOSYSTEMS.map((e) => ({ t: e.name, k: 'Program', open: e.id })),
   { t: 'Join the WhatsApp community', k: 'Link', href: LINKS.whatsappCommunity },
   { t: 'Submit a pitch deck', k: 'Link', href: LINKS.pitchDeckForm },
   { t: 'InteractUp on LinkedIn', k: 'Link', href: LINKS.linkedin },
@@ -291,7 +311,7 @@ const prender = () => {
   const q = pin.value.toLowerCase().trim();
   pres = ITEMS.filter((i) => !q || i.t.toLowerCase().includes(q) || i.k.toLowerCase().includes(q));
   psel = Math.min(psel, Math.max(0, pres.length - 1));
-  plist.innerHTML = pres.map((i, n) => `<li role="option" data-n="${n}" aria-selected="${n === psel}">${i.t}<span>${i.k}</span></li>`).join('') || '<li class="muted">No matches</li>';
+  plist.innerHTML = pres.map((i, n) => `<li role="option" data-n="${n}" aria-selected="${n === psel}">${i.t}<span>${i.k}</span></li>`).join('') || '<li>No matches</li>';
   plist.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
 };
 const popen = () => { pal.hidden = false; pin.value = ''; psel = 0; prender(); pin.focus(); };
@@ -312,6 +332,7 @@ pin.addEventListener('keydown', (e) => {
 plist.addEventListener('click', (e) => { const li = e.target.closest('li[data-n]'); if (li) pgo(pres[+li.dataset.n]); });
 pal.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) pclose(); });
 addEventListener('keydown', (e) => {
+  if (document.body.classList.contains('is-intro')) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.hidden ? popen() : pclose(); }
   if (e.key === 'Escape') { if (!pal.hidden) pclose(); if (!drawer.hidden) closeDrawer(); }
   if (e.key === '/' && document.activeElement === document.body) { e.preventDefault(); popen(); }
@@ -320,6 +341,7 @@ addEventListener('keydown', (e) => {
 // ---------- restore persona ----------
 let saved = 'student';
 try { saved = localStorage.getItem('iu-persona') || 'student'; } catch {}
-const hashPersona = new URLSearchParams(location.search).get('for');
-setPersona(PERSONAS[hashPersona] ? hashPersona : PERSONAS[saved] ? saved : 'student');
-if (saved === 'student' && !hashPersona) applyFilter('all');
+const qp = new URLSearchParams(location.search).get('for');
+const start = PERSONAS[qp] ? qp : PERSONAS[saved] ? saved : 'student';
+setPersona(start, start !== 'student');
+$('#hero-title').classList.remove('swap');

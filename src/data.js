@@ -17,79 +17,79 @@ export const wa = (text) => `${LINKS.whatsappTeam}?text=${encodeURIComponent(tex
 // audience keys: student, college, brand, founder
 export const ECOSYSTEMS = [
   {
-    id: 'core', icon: '🎙', name: 'Core Student Community', tag: 'Speak',
+    id: 'core', icon: 'Mic', name: 'Core Student Community', tag: 'Speak',
     line: 'Mock interviews, national speaking competitions and peer learning.',
     detail: 'The front door. Weekly debates, JAM, extempore, turncoat and mock press rounds, plus mock interviews with honest peer feedback. Every discipline is welcome: engineering, medical, law, management, commerce, arts and sciences.',
     who: ['student'], format: 'Online + campus', cta: 'community',
   },
   {
-    id: 'pro', icon: '💼', name: 'InteractUp Professionals', tag: 'Network',
+    id: 'pro', icon: 'BriefcaseBusiness', name: 'InteractUp Professionals', tag: 'Network',
     line: 'Cross-industry networking meetups for working professionals.',
     detail: 'A room where young professionals from different industries meet, speak and swap playbooks. Built for the step after college, when your network matters as much as your skills.',
     who: ['student', 'brand'], format: 'Meetups', cta: 'community',
   },
   {
-    id: 'fluency', icon: '🗣', name: 'Fluency & Weekend Sessions', tag: 'Speak',
+    id: 'fluency', icon: 'MessagesSquare', name: 'Fluency & Weekend Sessions', tag: 'Speak',
     line: 'Weekly certified fluency batches and impromptu debates. 100% free.',
     detail: 'Small, certified fluency batches that run every week, including Mrs. Shukla\'s Fluency Chapters with Monday and Wednesday slots and a cap of four learners per batch, so everyone gets stage time.',
     who: ['student'], format: 'Weekly, small batches', cta: 'slot',
   },
   {
-    id: 'nutrients', icon: '🧠', name: 'Mind Nutrients', tag: 'Think',
+    id: 'nutrients', icon: 'Brain', name: 'Mind Nutrients', tag: 'Think',
     line: 'Invite-only peer sessions on valuations, AI and business strategy.',
     detail: 'Deep-dive circles where members break down valuations, AI shifts and business strategy together. Entry is by invite allocation to keep the room sharp.',
     who: ['student', 'founder'], format: 'Invite-only', cta: 'nutrients',
   },
   {
-    id: 'live', icon: '📊', name: 'Live Projects', tag: 'Work',
+    id: 'live', icon: 'ChartColumn', name: 'Live Projects', tag: 'Work',
     line: 'Multi-city field assignments: audits, market research, activations.',
     detail: 'Real-world work. Stock audits, mystery audits, fixed-asset audits, pan-India market and youth research, and campus activations across Delhi NCR, Mumbai, Bengaluru, Pune, Kolkata and tier-2/3 hubs.',
     who: ['student', 'brand'], format: 'Field, multi-city', cta: 'partner',
   },
   {
-    id: 'inspire', icon: '✨', name: 'InspireTalk', tag: 'Lead',
+    id: 'inspire', icon: 'Presentation', name: 'InspireTalk', tag: 'Lead',
     line: 'Speaker sessions with industry leaders, VPs and founders.',
     detail: 'Leaders tell the story behind the title, then take questions from the floor. Members practise the art of asking the one question that gets remembered.',
     who: ['student', 'brand'], format: 'Speaker sessions', cta: 'community',
   },
   {
-    id: 'theatre', icon: '🎭', name: 'Theatre Group', tag: 'Create',
+    id: 'theatre', icon: 'Drama', name: 'Theatre Group', tag: 'Create',
     line: 'Stage acting, storytelling and scriptwriting.',
     detail: 'Where voice meets performance. Members write, rehearse and perform, and learn to hold a room with presence, pause and story.',
     who: ['student'], format: 'Rehearsals + shows', cta: 'community',
   },
   {
-    id: 'brand', icon: '🔗', name: 'LinkedIn Personal Branding', tag: 'Grow',
+    id: 'brand', icon: 'IdCard', name: 'LinkedIn Personal Branding', tag: 'Grow',
     line: 'Profile optimisation and CV reviews.',
     detail: 'Turn what you did on stage into a profile recruiters read. Peer CV reviews, headline rewrites and posting practice.',
     who: ['student'], format: 'Reviews + clinics', cta: 'community',
   },
   {
-    id: 'blueprint', icon: '📐', name: 'Blueprint Syndicate', tag: 'Build',
+    id: 'blueprint', icon: 'DraftingCompass', name: 'Blueprint Syndicate', tag: 'Build',
     line: 'Business model and prototype design.',
     detail: 'Bring a problem, leave with a business model and a prototype plan. Teams pressure-test ideas with frameworks and peer critique.',
     who: ['student', 'founder'], format: 'Build sprints', cta: 'community',
   },
   {
-    id: 'startup', icon: '🚀', name: 'Start-Up Group', tag: 'Build',
+    id: 'startup', icon: 'Rocket', name: 'Start-Up Group', tag: 'Build',
     line: 'Funding expos, VC pathways and pitch arenas.',
     detail: 'From first pitch to first cheque. Pitch arenas, funding expos, VC pathways and co-founder matching for student and early founders.',
     who: ['founder'], format: 'Pitch arenas', cta: 'pitch',
   },
   {
-    id: 'circle', icon: '🤝', name: 'Connect Circle', tag: 'Belong',
+    id: 'circle', icon: 'HeartHandshake', name: 'Connect Circle', tag: 'Belong',
     line: 'Peer support circles for stress and isolation.',
     detail: 'Small, safe circles to talk about the hard parts: pressure, isolation, burnout. Online circles and offline city chapters, including Bengaluru meetups.',
     who: ['student'], format: 'Circles + city meetups', cta: 'community',
   },
   {
-    id: 'social', icon: '🌱', name: 'InteractUp Social', tag: 'Serve',
+    id: 'social', icon: 'Sprout', name: 'InteractUp Social', tag: 'Serve',
     line: 'Grassroots welfare drives across schools and communities.',
     detail: 'Members take their skills to schools and communities through grassroots welfare drives, speaking workshops and awareness campaigns.',
     who: ['student', 'college', 'brand'], format: 'Drives', cta: 'community',
   },
   {
-    id: 'intl', icon: '🌍', name: 'InteractUp International', tag: 'Lead',
+    id: 'intl', icon: 'Globe', name: 'InteractUp International', tag: 'Lead',
     line: 'Monthly international youth conferences and global meets.',
     detail: 'Monthly online global meets and international youth conferences that put Indian students in rooms with peers from other countries, plus international delegation exposure for chapters.',
     who: ['student', 'college'], format: 'Monthly, online', cta: 'community',
@@ -205,12 +205,12 @@ export const LADDER = [
 ];
 
 export const CHAPTER_BENEFITS = [
-  { icon: '🏆', t: 'Campus competitions', d: 'Debates, pitch arenas and speaking championships run on your campus.' },
-  { icon: '🔬', t: 'R&D integration', d: 'Research tracks and youth-insight projects students can put on a CV.' },
-  { icon: '📋', t: 'Campus live projects', d: 'Field assignments for students, coordinated by InteractUp.' },
-  { icon: '💼', t: 'Campus internships', d: 'Internship pathways for chapter members.' },
-  { icon: '🌍', t: 'International delegation exposure', d: 'A route into monthly global meets and international youth conferences.' },
-  { icon: '🏛', t: 'Campus immersion programs', d: 'Multi-day experiential learning cohorts, including New Delhi editions.' },
+  { icon: 'Trophy', t: 'Campus competitions', d: 'Debates, pitch arenas and speaking championships run on your campus.' },
+  { icon: 'FlaskConical', t: 'R&D integration', d: 'Research tracks and youth-insight projects students can put on a CV.' },
+  { icon: 'ClipboardList', t: 'Campus live projects', d: 'Field assignments for students, coordinated by InteractUp.' },
+  { icon: 'Briefcase', t: 'Campus internships', d: 'Internship pathways for chapter members.' },
+  { icon: 'Plane', t: 'International delegation exposure', d: 'A route into monthly global meets and international youth conferences.' },
+  { icon: 'Landmark', t: 'Campus immersion programs', d: 'Multi-day experiential learning cohorts, including New Delhi editions.' },
 ];
 
 export const PEDAGOGY = [
@@ -221,12 +221,12 @@ export const PEDAGOGY = [
 ];
 
 export const LIVE_TRACKS = [
-  { id: 'mystery', t: 'Mystery audits', d: 'Trained members test your customer experience as real shoppers.' },
-  { id: 'asset', t: 'Fixed asset audits', d: 'Physical verification of assets across locations.' },
-  { id: 'stock', t: 'Stock audits', d: 'Inventory counts and reconciliation at the point of sale.' },
-  { id: 'research', t: 'Market & youth research', d: 'Pan-India surveys and interviews with students and young professionals.' },
-  { id: 'activation', t: 'Campus activation', d: 'On-ground awareness drives across 45+ campuses.' },
-  { id: 'competition', t: 'Branded competitions', d: 'A national competition built around your brand and brief.' },
+  { id: 'mystery', icon: 'ScanSearch', t: 'Mystery audits', d: 'Trained members test your customer experience as real shoppers.' },
+  { id: 'asset', icon: 'Building2', t: 'Fixed asset audits', d: 'Physical verification of assets across locations.' },
+  { id: 'stock', icon: 'Package', t: 'Stock audits', d: 'Inventory counts and reconciliation at the point of sale.' },
+  { id: 'research', icon: 'ChartColumn', t: 'Market & youth research', d: 'Pan-India surveys and interviews with students and young professionals.' },
+  { id: 'activation', icon: 'Megaphone', t: 'Campus activation', d: 'On-ground awareness drives across 45+ campuses.' },
+  { id: 'competition', icon: 'Trophy', t: 'Branded competitions', d: 'A national competition built around your brand and brief.' },
 ];
 
 export const CITIES = ['Delhi NCR', 'Mumbai', 'Bengaluru', 'Pune', 'Kolkata', 'Tier-2/3 hubs'];

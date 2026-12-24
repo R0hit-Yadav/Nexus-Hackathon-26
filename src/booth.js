@@ -1,4 +1,5 @@
 import { PROMPTS, FILLERS } from './data.js';
+import { icon } from './icons.js';
 
 let micPromise = null;
 export function getMic() {
@@ -64,7 +65,7 @@ export function initBooth({ onLevel, toast }) {
       const v = data ? data[Math.floor((i < bars / 2 ? i : bars - i) * 3) + 2] / 255 : (Math.sin(now * 2 + i * 0.4) + 1) * 0.06;
       const r0 = 72, r1 = r0 + 8 + v * 62;
       const grad = wctx.createLinearGradient(cx, cy - r1, cx, cy + r1);
-      grad.addColorStop(0, '#ffb547'); grad.addColorStop(0.5, '#ff5c8a'); grad.addColorStop(1, '#8b6cff');
+      grad.addColorStop(0, '#F26B35'); grad.addColorStop(0.55, '#FF9B70'); grad.addColorStop(1, '#7FA6FF');
       wctx.strokeStyle = grad; wctx.lineWidth = 3.2; wctx.lineCap = 'round';
       wctx.beginPath();
       wctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
@@ -86,7 +87,7 @@ export function initBooth({ onLevel, toast }) {
     let html = esc(finalText);
     const re = new RegExp(`\\b(${FILLERS.map((f) => f.replace(' ', '\\s')).join('|')})\\b`, 'gi');
     html = html.replace(re, '<mark>$1</mark>');
-    transcriptEl.innerHTML = (html || interim) ? `${html} <span class="interim">${esc(interim)}</span>` : '<span class="muted">Listening… start speaking.</span>';
+    transcriptEl.innerHTML = (html || interim) ? `${html} <span class="interim">${esc(interim)}</span>` : '<span class="dim">Listening… start speaking.</span>';
     transcriptEl.scrollTop = transcriptEl.scrollHeight;
   };
 
@@ -128,7 +129,7 @@ export function initBooth({ onLevel, toast }) {
     timeEl.classList.remove('go');
     state = 'live';
     rec.disabled = false;
-    rec.textContent = '■ Stop'; rec.classList.add('live');
+    rec.innerHTML = `${icon('Square', 16)}<span>Stop</span>`; rec.classList.add('live');
     status.textContent = SR ? 'Listening live. Speak naturally.' : 'Recording. Live transcript needs Chrome or Edge.';
     finalText = ''; renderTranscript();
     cancelAnimationFrame(idleRaf);
@@ -147,7 +148,7 @@ export function initBooth({ onLevel, toast }) {
       const left = Math.max(0, DURATION - el);
       timeEl.textContent = Math.ceil(left);
       ring.style.strokeDashoffset = CIRC * (el / DURATION);
-      ring.style.stroke = left < 5 ? '#ff5c8a' : '#ffb547';
+      ring.style.stroke = left < 5 ? '#FFFFFF' : '#F26B35';
       if (mic) { drawWave(mic); onLevel(mic.level()); } else drawWave(null);
       if (left <= 0) return finish();
       raf = requestAnimationFrame(tick);
@@ -169,10 +170,10 @@ export function initBooth({ onLevel, toast }) {
       };
       recorder.stop();
     }
-    rec.textContent = '● Go again'; rec.classList.remove('live');
+    rec.innerHTML = `${icon('RotateCcw', 17)}<span>Go again</span>`; rec.classList.remove('live');
     status.textContent = 'Nice. Read your report, then try another prompt.';
-    timeEl.textContent = '✓';
-    ring.style.strokeDashoffset = 0; ring.style.stroke = '#4ade80';
+    timeEl.innerHTML = icon('Check', 64, 2);
+    ring.style.strokeDashoffset = 0; ring.style.stroke = '#7FA6FF';
     idle();
     // finalise any trailing interim text after a short grace period
     setTimeout(() => score(spoken), 600);
@@ -222,29 +223,39 @@ export function initBooth({ onLevel, toast }) {
     new Audio(audioUrl).play();
   });
 
-  $('r-card').addEventListener('click', () => {
+  $('r-card').addEventListener('click', async () => {
     if (!lastScore) return;
     const c = document.createElement('canvas');
-    c.width = 1080; c.height = 1080;
+    c.width = 1080; c.height = 1350;
     const g = c.getContext('2d');
-    g.fillStyle = '#07060d'; g.fillRect(0, 0, 1080, 1080);
-    const rg = g.createRadialGradient(800, 200, 0, 800, 200, 700);
-    rg.addColorStop(0, 'rgba(255,92,138,.35)'); rg.addColorStop(1, 'rgba(7,6,13,0)');
-    g.fillStyle = rg; g.fillRect(0, 0, 1080, 1080);
-    const lg = g.createLinearGradient(80, 0, 1000, 0);
-    lg.addColorStop(0, '#ffb547'); lg.addColorStop(0.5, '#ff5c8a'); lg.addColorStop(1, '#8b6cff');
-    g.fillStyle = '#a29dbb'; g.font = '500 30px "JetBrains Mono", monospace';
-    g.fillText('INTERACTUP · 30-SECOND SPEAKER BOOTH', 80, 130);
-    g.fillStyle = lg; g.font = '800 340px "Bricolage Grotesque", sans-serif';
-    g.fillText(String(lastScore.total), 70, 520);
-    g.fillStyle = '#f4f1ff'; g.font = '600 52px "Bricolage Grotesque", sans-serif';
-    g.fillText('stage score', 90, 600);
-    g.font = '400 36px Inter, sans-serif'; g.fillStyle = '#cdc8e3';
-    const words = lastScore.prompt.split(' '); let line = '', y = 700;
-    for (const w of words) { if (g.measureText(line + w).width > 900) { g.fillText(line, 90, y); line = ''; y += 50; } line += w + ' '; }
+    g.fillStyle = '#0B1433'; g.fillRect(0, 0, 1080, 1350);
+    const rg = g.createRadialGradient(780, 300, 0, 780, 300, 760);
+    rg.addColorStop(0, 'rgba(242,107,53,.28)'); rg.addColorStop(1, 'rgba(11,20,51,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 1080, 1350);
+    const logo = new Image();
+    logo.src = `${import.meta.env.BASE_URL}mark-light.svg`;
+    await new Promise((r) => { logo.onload = r; logo.onerror = r; });
+    if (logo.naturalWidth) g.drawImage(logo, 90, 90, 78, 90);
+    g.fillStyle = '#FFFFFF'; g.font = '700 46px Satoshi, sans-serif';
+    g.fillText('Interact', 186, 152);
+    const w = g.measureText('Interact').width;
+    g.fillStyle = '#F26B35'; g.fillText('Up', 186 + w, 152);
+    g.fillStyle = 'rgba(255,255,255,.6)'; g.font = 'italic 40px "Instrument Serif", serif';
+    g.fillText('30-second speaker booth', 90, 330);
+    g.fillStyle = '#F26B35'; g.font = '800 380px "Cabinet Grotesk", sans-serif';
+    g.fillText(String(lastScore.total), 70, 690);
+    g.fillStyle = '#FFFFFF'; g.font = '700 56px "Cabinet Grotesk", sans-serif';
+    g.fillText('stage score', 90, 780);
+    g.font = 'italic 44px "Instrument Serif", serif'; g.fillStyle = 'rgba(255,255,255,.85)';
+    const words = `“${lastScore.prompt}”`.split(' '); let line = '', y = 900;
+    for (const wd of words) { if (g.measureText(line + wd).width > 880) { g.fillText(line, 90, y); line = ''; y += 56; } line += wd + ' '; }
     g.fillText(line, 90, y);
-    g.fillStyle = '#f4f1ff'; g.font = '700 44px "Bricolage Grotesque", sans-serif';
-    g.fillText(`${lastScore.wpm} wpm   ·   ${lastScore.words} words   ·   ${lastScore.fillers} fillers`, 90, 960);
+    g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 2; g.beginPath(); g.moveTo(90, 1130); g.lineTo(990, 1130); g.stroke();
+    const stats = [[lastScore.wpm, 'words / min'], [lastScore.words, 'words'], [lastScore.fillers, 'fillers']];
+    stats.forEach(([v, l], i) => {
+      g.fillStyle = '#FFFFFF'; g.font = '800 72px "Cabinet Grotesk", sans-serif'; g.fillText(String(v), 90 + i * 320, 1225);
+      g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '500 30px Satoshi, sans-serif'; g.fillText(l, 90 + i * 320, 1272);
+    });
     const a = document.createElement('a');
     a.download = `interactup-stage-score-${lastScore.total}.png`;
     a.href = c.toDataURL('image/png');
