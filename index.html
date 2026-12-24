@@ -28,41 +28,47 @@
 <body class="is-intro">
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- INTRO: particles swirl in, the mark is traced in the spotlight gradient, settles
-       into its brand colours, then mark and wordmark fly into the nav as the curtain rises -->
+  <!-- INTRO: a ribbon of particle smoke, sparks implode into a flash, neon light trails draw the
+       two bubbles, the logo materialises, a lens flare becomes the star, the wordmark wipes in,
+       an aura and a sheen settle it; then mark and wordmark fly into the nav as the curtain rises -->
   <div class="intro" id="intro" aria-hidden="true">
     <div class="intro-curtain"></div>
-    <canvas class="intro-particles" id="intro-particles"></canvas>
+    <canvas class="intro-fx" id="intro-fx"></canvas>
     <div class="intro-stage">
       <div class="intro-fly" id="intro-fly-mark">
         <svg class="intro-mark" id="intro-mark" viewBox="56 4 412 476" fill="none">
           <defs>
-            <linearGradient id="iu-grad" gradientUnits="userSpaceOnUse" x1="0" y1="480" x2="0" y2="4">
-              <stop offset="0" stop-color="#FFA033"/><stop offset=".38" stop-color="#FF4E50"/><stop offset=".72" stop-color="#E93B77"/><stop offset="1" stop-color="#7B3FE4"/>
+            <linearGradient id="iu-neon" gradientUnits="userSpaceOnUse" x1="76" y1="0" x2="448" y2="0">
+              <stop offset="0" stop-color="#FFA033"/><stop offset=".4" stop-color="#FF4E50"/><stop offset=".65" stop-color="#E93B77"/><stop offset="1" stop-color="#8B5CF6"/>
             </linearGradient>
+            <linearGradient id="iu-core" gradientUnits="userSpaceOnUse" x1="76" y1="0" x2="448" y2="0">
+              <stop offset="0" stop-color="#FFE9C4"/><stop offset=".5" stop-color="#FFD3DC"/><stop offset="1" stop-color="#EADFFF"/>
+            </linearGradient>
+            <linearGradient id="iu-sheen" x1="0" y1="0" x2="1" y2="0" gradientTransform="rotate(18 .5 .5)">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="iu-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+            <mask id="iu-mask" maskUnits="userSpaceOnUse" x="40" y="0" width="440" height="490">
+              <path d="M279.3 212.6A108 108 0 1 1 272.8 399.6" stroke="#fff" stroke-width="36"/><path d="M365 414L441 456L422 372Z" fill="#fff"/>
+            <path d="M216.8 189.8A120 120 0 1 0 308.8 267.0C316 262 300 196 264 150" stroke="#fff" stroke-width="36"/><path d="M157 427L76 468L94 380Z" fill="#fff"/>
+            <path d="M266 216C316 264 306 354 226 406C242 352 250 284 266 216Z" fill="#fff"/>
+            <path d="M216 414C170 330 254 250 264 148" stroke="#fff" stroke-width="32"/><path d="M264 84L304 152H224Z" fill="#fff"/>
+              <path d="M264 10Q268 36 294 40Q268 44 264 70Q260 44 234 40Q260 36 264 10Z" fill="#fff"/>
+            </mask>
           </defs>
           <g class="im-solid">
             <path d="M279.3 212.6A108 108 0 1 1 272.8 399.6" stroke="#2563EB" stroke-width="36"/><path d="M365 414L441 456L422 372Z" fill="#2563EB"/>
             <path d="M216.8 189.8A120 120 0 1 0 308.8 267.0C316 262 300 196 264 150" stroke="#1F3885" stroke-width="36"/><path d="M157 427L76 468L94 380Z" fill="#1F3885"/>
             <path d="M266 216C316 264 306 354 226 406C242 352 250 284 266 216Z" fill="#F26B35"/>
             <path d="M216 414C170 330 254 250 264 148" stroke="#1F3885" stroke-width="32"/><path d="M264 84L304 152H224Z" fill="#1F3885"/>
-            <path d="M264 10Q268 36 294 40Q268 44 264 70Q260 44 234 40Q260 36 264 10Z" fill="#F26B35"/>
           </g>
-          <g class="im-line">
-            <path class="im-rtail" d="M365 414L441 456L422 372Z" fill="url(#iu-grad)"/>
-            <path class="im-draw im-rring" pathLength="1" d="M279.3 212.6A108 108 0 1 1 272.8 399.6" stroke="url(#iu-grad)" stroke-width="36"/>
-            <path class="im-ltail" d="M157 427L76 468L94 380Z" fill="url(#iu-grad)"/>
-            <path class="im-draw im-knock k-l" pathLength="1" d="M216.8 189.8A120 120 0 1 0 308.8 267.0C316 262 300 196 264 150" stroke-width="50"/>
-            <path class="im-draw im-lring" pathLength="1" d="M216.8 189.8A120 120 0 1 0 308.8 267.0C316 262 300 196 264 150" stroke="url(#iu-grad)" stroke-width="36"/>
-            <path class="im-flame" d="M266 216C316 264 306 354 226 406C242 352 250 284 266 216Z" fill="url(#iu-grad)"/>
-            <path class="im-draw im-knock k-s" pathLength="1" d="M216 414C170 330 254 250 264 148" stroke-width="46"/>
-            <path class="im-draw im-stem" pathLength="1" d="M216 414C170 330 254 250 264 148" stroke="url(#iu-grad)" stroke-width="32"/>
-            <path class="im-head" d="M264 84L304 152H224Z" fill="url(#iu-grad)"/>
-            <path class="im-spark" d="M264 10Q268 36 294 40Q268 44 264 70Q260 44 234 40Q260 36 264 10Z" fill="#7B3FE4"/>
-          </g>
+          <path class="im-star" d="M264 10Q268 36 294 40Q268 44 264 70Q260 44 234 40Q260 36 264 10Z" fill="#F26B35"/>
+          <g class="im-edge" id="im-edge"></g>
+          <g class="im-neon" id="im-neon"></g>
+          <g mask="url(#iu-mask)"><rect class="im-sheen" x="56" y="4" width="170" height="476" fill="url(#iu-sheen)"/></g>
         </svg>
       </div>
-      <div class="intro-fly" id="intro-fly-word"><span class="intro-word">Interact<b>Up</b></span></div>
+      <div class="intro-fly" id="intro-fly-word"><span class="intro-word" data-text="InteractUp">Interact<b>Up</b></span></div>
     </div>
     <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
   </div>

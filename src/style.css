@@ -115,47 +115,68 @@ code { font: 500 .88em ui-monospace, SFMono-Regular, Menlo, monospace; backgroun
 .text-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--accent-2); border-bottom: 1.5px solid currentColor; padding-bottom: 2px; align-self: flex-start; }
 
 /* ---------------- INTRO ---------------- */
+/* Timeline (s): 0 smoke ribbon · 1.2 sparks implode · 1.95 flash · 2.0 neon trails draw the bubbles
+   3.05 logo materialises · 3.9 lens flare -> star · 4.5 wordmark wipes in · 4.9 aura · 5.5 sheen · 6.3 fly */
 .intro { position: fixed; inset: 0; z-index: 200; }
 .intro-curtain { position: absolute; inset: 0; background: var(--bg); transition: transform 1.05s cubic-bezier(.76, 0, .24, 1); }
 .intro.exit .intro-curtain { transform: translateY(-100%); }
-.intro-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .45s; }
-.intro.exit .intro-particles { opacity: 0; }
-.intro-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.intro-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .5s; }
+.intro.exit .intro-fx, .intro.done .intro-fx { opacity: 0; }
+.intro-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding-top: 2vh; }
 .intro-fly { transform-origin: 0 0; will-change: transform; }
-.intro-mark { height: 210px; width: auto; aspect-ratio: 412 / 476; overflow: visible; filter: drop-shadow(0 0 18px rgba(233, 59, 119, .25)); animation: iu-pulse 3.6s ease-in-out 2.8s infinite; }
-.intro-word { display: block; font: 700 58px/1 var(--text); letter-spacing: -0.035em; color: var(--brand-ink); opacity: 0; transform: translateY(14px); animation: iu-up .9s cubic-bezier(.22, 1, .36, 1) 1.95s forwards; }
+.intro-mark { height: clamp(150px, 30vh, 270px); max-height: 56vw; width: auto; aspect-ratio: 412 / 476; overflow: visible; }
+.intro-word { position: relative; display: block; font: 700 clamp(40px, 6.4vh, 62px)/1 var(--text); letter-spacing: -0.035em; color: var(--brand-ink); opacity: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+[data-theme="dark"] .intro-word { text-shadow: 0 0 26px rgba(255, 255, 255, .28); }
 .intro-word b { color: var(--logo-orange); font-weight: 700; }
+.intro-word::after { content: attr(data-text); position: absolute; inset: 0; color: transparent; text-shadow: none; background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%) no-repeat; background-size: 250% 100%; background-position: 150% 0; -webkit-background-clip: text; background-clip: text; }
 .intro-skip { position: absolute; bottom: 30px; right: 32px; font-size: .88rem; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line-2); padding-bottom: 2px; transition: opacity .3s; }
 .intro.exit .intro-skip { opacity: 0; }
 
-/* 1. trace: the mark draws itself in the spotlight gradient */
-.im-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: iu-draw 1.5s cubic-bezier(.22, 1, .36, 1) forwards; }
-.im-knock { stroke: var(--bg); }
-.im-rring { animation-delay: .7s; }
-.im-lring, .k-l { animation-delay: .85s; }
-.im-stem, .k-s { animation-delay: 1.1s; animation-duration: 1.1s; }
-.im-rtail, .im-ltail, .im-head, .im-flame, .im-spark { transform-box: fill-box; opacity: 0; }
-.im-rtail { transform-origin: 0 0; animation: iu-pop .5s var(--ease) 1.3s forwards; }
-.im-ltail { transform-origin: 100% 0; animation: iu-pop .5s var(--ease) 1.42s forwards; }
-.im-flame { transform-origin: 50% 100%; animation: iu-grow .7s var(--ease) 1.45s forwards; }
-.im-head { transform-origin: 50% 100%; animation: iu-pop .5s cubic-bezier(.34, 1.56, .64, 1) 1.6s forwards; }
-.im-spark { transform-origin: 50% 50%; animation: iu-spark .7s cubic-bezier(.34, 1.56, .64, 1) 1.75s forwards, iu-twinkle 2.8s ease-in-out 2.6s infinite; }
-/* 2. settle: the gradient trace dissolves into the real brand colours */
-.im-solid { opacity: 0; transition: opacity .8s ease; }
-.im-line { transition: opacity .8s ease; }
-.intro.settle .im-solid { opacity: 1; }
-.intro.settle .im-line { opacity: 0; }
-@keyframes iu-draw { to { stroke-dashoffset: 0; } }
-@keyframes iu-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
-@keyframes iu-grow { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
-@keyframes iu-spark { 0% { opacity: 0; transform: scale(0) rotate(-30deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
-@keyframes iu-twinkle { 0%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 6px #7B3FE4); } 50% { opacity: 1; transform: scale(1.16); filter: drop-shadow(0 0 16px #E93B77); } }
-@keyframes iu-up { to { opacity: 1; transform: none; } }
-@keyframes iu-pulse { 0%, 100% { filter: drop-shadow(0 0 16px rgba(255, 78, 80, .22)); } 50% { filter: drop-shadow(0 0 28px rgba(233, 59, 119, .48)); } }
-/* skipped: jump straight to the settled lockup */
-.intro.done .im-line { display: none; }
-.intro.done .im-solid { opacity: 1; transition: none; }
-.intro.done .intro-word { animation: none; opacity: 1; transform: none; }
+/* neon light trails (built by intro.js): whips near the centre, then the two bubbles */
+.im-neon path { fill: none; stroke-linecap: round; stroke-dasharray: 0 1; opacity: 0; }
+.n-glow path { stroke: url(#iu-neon); stroke-width: 40; }
+.n-core path { stroke: url(#iu-core); stroke-width: 9; }
+.intro.play .n-w1 { animation: iu-whip .8s cubic-bezier(.3, .6, .3, 1) 1.95s forwards; }
+.intro.play .n-w2 { animation: iu-whip .85s cubic-bezier(.3, .6, .3, 1) 2.06s forwards; }
+.intro.play .n-lr { animation: iu-trace 1.1s cubic-bezier(.45, .05, .25, 1) 2.2s forwards; }
+.intro.play .n-rr { animation: iu-trace 1.1s cubic-bezier(.45, .05, .25, 1) 2.36s forwards; }
+.intro.play .im-neon { animation: iu-out .7s ease 3.55s forwards; }
+/* glowing edge around the solid logo as it materialises */
+.im-edge { opacity: 0; }
+.im-edge path { fill: none; stroke-linejoin: round; }
+.e-glow { stroke: url(#iu-neon); stroke-width: 12; }
+.e-core { stroke: url(#iu-core); stroke-width: 2.6; }
+.intro.play .im-edge { animation: iu-edge 1.8s ease 2.9s forwards; }
+.im-solid, .im-star { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+/* on the stage the logo shows in its two bright blues (as in the film), then takes the
+   theme colours of the nav logo while it flies there */
+.intro { --i-navy: #2B55C9; --i-blue: #3D7EF2; }
+[data-theme="light"] .intro { --i-navy: #1F3885; --i-blue: #2563EB; }
+.im-solid [stroke="#1F3885"] { stroke: var(--i-navy); } .im-solid [fill="#1F3885"] { fill: var(--i-navy); }
+.im-solid [stroke="#2563EB"] { stroke: var(--i-blue); } .im-solid [fill="#2563EB"] { fill: var(--i-blue); }
+.im-solid path { transition: fill .9s ease, stroke .9s ease; }
+.intro.exit .im-solid { --i-navy: var(--logo-navy); --i-blue: var(--logo-blue); }
+.intro.play .im-solid { animation: iu-solid .95s cubic-bezier(.2, .8, .2, 1) 3.05s forwards; }
+.intro.play .im-star { animation: iu-starpop .65s cubic-bezier(.34, 1.56, .64, 1) 4.28s forwards; }
+.im-sheen { transform: translateX(-240px); }
+.intro.play .im-sheen { animation: iu-sheen 1.15s cubic-bezier(.45, 0, .2, 1) 5.45s forwards; }
+.intro.play .intro-word { animation: iu-wipe 1s cubic-bezier(.3, .6, .2, 1) 4.5s forwards; }
+.intro.play .intro-word::after { animation: iu-wsheen 1.15s ease 5.6s forwards; }
+@keyframes iu-whip { 0% { stroke-dasharray: 0 1; stroke-dashoffset: 0; opacity: 0; } 4% { opacity: 1; } 70% { stroke-dasharray: .5 1; stroke-dashoffset: -.45; opacity: 1; } 100% { stroke-dasharray: .15 1; stroke-dashoffset: -1; opacity: 0; } }
+@keyframes iu-trace { 0% { stroke-dasharray: 0 1; stroke-dashoffset: 0; opacity: 0; } 4%, 100% { opacity: 1; } 55% { stroke-dasharray: .34 1; stroke-dashoffset: -.42; } 100% { stroke-dasharray: 1 0; stroke-dashoffset: 0; } }
+@keyframes iu-out { to { opacity: 0; } }
+@keyframes iu-edge { 0% { opacity: 0; } 25%, 50% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes iu-solid { from { opacity: 0; transform: scale(.94); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes iu-starpop { from { opacity: 0; transform: scale(0) rotate(-120deg); } to { opacity: 1; transform: none; } }
+@keyframes iu-sheen { to { transform: translateX(520px); } }
+@keyframes iu-wipe { 0% { opacity: 1; -webkit-mask-position: 100% 0; mask-position: 100% 0; filter: blur(4px); } 100% { opacity: 1; -webkit-mask-position: 0 0; mask-position: 0 0; filter: none; } }
+@keyframes iu-wsheen { to { background-position: -60% 0; } }
+/* skipped: jump straight to the finished lockup */
+.intro.done .im-neon, .intro.done .im-edge { display: none; }
+.intro.done .im-solid, .intro.done .im-star { animation: none; opacity: 1; transform: none; filter: none; }
+.intro.done .intro-word { animation: none; opacity: 1; -webkit-mask-image: none; mask-image: none; filter: none; }
 /* nav brand waits for the intro */
 body.is-intro .nav .brand { opacity: 0; }
 
@@ -181,7 +202,7 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-i
 /* the inline logo follows the theme (navy and blue lighten on dark) */
 [stroke="#1F3885"] { stroke: var(--logo-navy); } [fill="#1F3885"] { fill: var(--logo-navy); }
 [stroke="#2563EB"] { stroke: var(--logo-blue); } [fill="#2563EB"] { fill: var(--logo-blue); }
-.brand-mark path, .im-solid path { transition: fill .5s, stroke .5s; }
+.brand-mark path { transition: fill .5s, stroke .5s; }
 .brand-word { font: 700 24px/1 var(--text); letter-spacing: -0.035em; color: var(--brand-ink); transition: color .5s; }
 .brand-word b { color: var(--logo-orange); font-weight: 700; }
 .brand.light .brand-word { color: #fff; }
@@ -535,9 +556,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .search-btn span, .search-btn kbd { display: none; }
   .burger { display: flex; }
   .nav-actions .btn { display: none; }
-  .intro-mark { height: 150px; }
-  .intro-word { font-size: 42px; }
-  .intro-stage { gap: 18px; }
+  .intro-stage { gap: 16px; }
   .hero { padding-top: 84px; }
   .hero-visual { height: 330px; }
   .mic-txt small { display: none; }
