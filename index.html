@@ -28,23 +28,28 @@
 <body class="is-intro">
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- INTRO: the InteractUp logo film plays full screen; on its last frame our live logo and
-       wordmark take over at exactly the same spot, then fly into the nav as the curtain rises -->
+  <!-- INTRO: logo builds itself, then flies into the nav as the curtain rises -->
   <div class="intro" id="intro" aria-hidden="true">
     <div class="intro-curtain"></div>
-    <video class="intro-video" id="intro-video" src="/intro.mp4" poster="/intro-poster.jpg" muted playsinline autoplay preload="auto"></video>
-    <div class="intro-fly" id="intro-fly-mark">
-      <svg class="intro-mark" id="intro-mark" viewBox="56 4 412 476" fill="none">
-        <g class="im-solid">
-          <path d="M279.3 212.6A108 108 0 1 1 272.8 399.6" stroke="#2563EB" stroke-width="36"/><path d="M365 414L441 456L422 372Z" fill="#2563EB"/>
-          <path d="M216.8 189.8A120 120 0 1 0 308.8 267.0C316 262 300 196 264 150" stroke="#1F3885" stroke-width="36"/><path d="M157 427L76 468L94 380Z" fill="#1F3885"/>
-          <path d="M266 216C316 264 306 354 226 406C242 352 250 284 266 216Z" fill="#F26B35"/>
-          <path d="M216 414C170 330 254 250 264 148" stroke="#1F3885" stroke-width="32"/><path d="M264 84L304 152H224Z" fill="#1F3885"/>
-          <path d="M264 10Q268 36 294 40Q268 44 264 70Q260 44 234 40Q260 36 264 10Z" fill="#F26B35"/>
-        </g>
-      </svg>
+    <div class="intro-stage">
+      <div class="intro-lockup" id="intro-lockup">
+        <svg class="intro-mark" id="intro-mark" viewBox="56 4 412 476" fill="none">
+          <g class="im-rtail"><path d="M365 414L441 456L422 372Z" fill="#2563EB"/></g>
+          <path class="im-draw im-rring" pathLength="1" d="M279.3 212.6A108 108 0 1 1 272.8 399.6" stroke="#2563EB" stroke-width="36"/>
+          <g class="im-ltail"><path d="M157 427L76 468L94 380Z" fill="#1F3885"/></g>
+          <path class="im-draw im-lring" pathLength="1" d="M216.8 189.8A120 120 0 1 0 308.8 267.0C316 262 300 196 264 150" stroke="#1F3885" stroke-width="36"/>
+          <path class="im-flame" d="M266 216C316 264 306 354 226 406C242 352 250 284 266 216Z" fill="#F26B35"/>
+          <path class="im-draw im-stem" pathLength="1" d="M216 414C170 330 254 250 264 148" stroke="#1F3885" stroke-width="32"/>
+          <path class="im-head" d="M264 84L304 152H224Z" fill="#1F3885"/>
+          <g class="im-burst" stroke="#F26B35" stroke-width="5" stroke-linecap="round">
+            <path d="M264 -14V-30"/><path d="M300 4L312 -8"/><path d="M228 4L216 -8"/><path d="M318 40H334"/><path d="M210 40H194"/>
+          </g>
+          <path class="im-star" d="M264 10Q268 36 294 40Q268 44 264 70Q260 44 234 40Q260 36 264 10Z" fill="#F26B35"/>
+        </svg>
+        <span class="intro-word" id="intro-word">Interact<b>Up</b></span>
+      </div>
+      <p class="intro-tag">Accelerating potential</p>
     </div>
-    <div class="intro-fly" id="intro-fly-word"><span class="intro-word">Interact<b>Up</b></span></div>
     <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
   </div>
 

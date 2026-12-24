@@ -4,13 +4,13 @@ A reimagined website for **InteractUp**, built for Round 1 of the InteractUp Nex
 
 **Live:** https://r0hit-yadav.github.io/Nexus-Hackathon-26/
 
-InteractUp is a public speaking and leadership community, so this site is designed as a stage. Visitors don't just read about speaking: they speak. The site opens with a logo film that hands off to the live logo, which flies into the navigation, the hero is the InteractUp logo in 3D that reacts to your voice, and the page includes a working 30-second speaker booth that listens live and coaches you.
+InteractUp is a public speaking and leadership community, so this site is designed as a stage. Visitors don't just read about speaking: they speak. The site opens with a logo intro (the InteractUp mark draws itself and flies into the navigation), the hero is the InteractUp logo in 3D that reacts to your voice, and the page includes a working 30-second speaker booth that listens live and coaches you.
 
 ## Features
 
 | Feature | What it does |
 | --- | --- |
-| Logo intro | A 10-second logo film plays full screen; on its last frame the live SVG logo and wordmark take over at the same pixels, then fly (FLIP) into the nav as the curtain rises, changing to the theme's logo colours. Skips itself if the film can't play. |
+| Logo intro | The vector InteractUp mark draws stroke by stroke, the wordmark reveals, then the curtain rises as the logo flies (FLIP) into the nav. |
 | 3D voice-reactive logo | The real logo extruded in Three.js with physical materials and soft shadow; turns with the cursor, pulses and sends sound-wave rings when you speak. |
 | 3D formats drum | A rolling 3D drum of formats: Debate, JAM, Extempore, Mock Press and more. |
 | Persona switcher | "I'm a Student / College / Brand / Founder" rewrites the hero, CTAs and program filter for each audience. Shareable with `?for=college`. |
@@ -50,8 +50,6 @@ Every fact on the site (programs, numbers, immersion pricing, contact links) com
 ## AI disclosure
 
 This project was built with Claude (Anthropic) as an AI coding assistant, used for research on the existing site, vectorising the logo, code generation, and drafting documentation. Concept, design direction, review and final decisions are my own.
-
-The intro logo film (`public/intro.mp4`) was generated with Google Gemini from the InteractUp logo.
 
 ---
 
