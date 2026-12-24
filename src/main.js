@@ -34,6 +34,40 @@ hydrateIcons();
 $$('[data-link]').forEach((a) => { a.href = linkFor(a.dataset.link); });
 $('#foot-phone').textContent = `WhatsApp ${LINKS.phoneDisplay}`;
 
+// ---------- theme (dark default, light optional) ----------
+const root = document.documentElement;
+const themeBtn = $('#theme-btn');
+const syncThemeUI = () => {
+  const light = root.dataset.theme === 'light';
+  themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+  $('meta[name="theme-color"]').content = light ? '#f7f5fc' : '#07060d';
+};
+function setTheme(next, from) {
+  const apply = () => { root.dataset.theme = next; syncThemeUI(); try { localStorage.setItem('iu-theme', next); } catch {} };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reduce) return apply();
+  // circular reveal that grows out of the toggle
+  const r = (from || themeBtn).getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.classList.add('no-tx');
+  const vt = document.startViewTransition(apply);
+  vt.ready.then(() => root.animate(
+    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+    { duration: 650, easing: 'cubic-bezier(.76, 0, .24, 1)', pseudoElement: '::view-transition-new(root)' },
+  ));
+  vt.finished.finally(() => root.classList.remove('no-tx'));
+}
+const toggleTheme = (from) => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light', from);
+themeBtn.addEventListener('click', () => toggleTheme(themeBtn));
+syncThemeUI();
+
+// cursor spotlight
+addEventListener('pointermove', (e) => {
+  root.style.setProperty('--mx', `${e.clientX}px`);
+  root.style.setProperty('--my', `${e.clientY}px`);
+}, { passive: true });
+
 // ---------- 3D hero (loaded in parallel with the intro) ----------
 let hero = null, heroReady = false;
 const orb = { setLevel: (v) => hero?.setLevel(v) };
@@ -299,6 +333,7 @@ const ITEMS = [
   { t: 'For colleges', k: 'Section', go: '#colleges' },
   { t: 'For founders', k: 'Section', go: '#founders' },
   { t: 'The InteractUp rhythm', k: 'Section', go: '#rhythm' },
+  { t: 'Switch dark / light mode', k: 'Theme', run: () => toggleTheme() },
   ...ECOSYSTEMS.map((e) => ({ t: e.name, k: 'Program', open: e.id })),
   { t: 'Join the WhatsApp community', k: 'Link', href: LINKS.whatsappCommunity },
   { t: 'Submit a pitch deck', k: 'Link', href: LINKS.pitchDeckForm },
@@ -319,6 +354,7 @@ const pclose = () => { pal.hidden = true; };
 const pgo = (i) => {
   if (!i) return; pclose();
   if (i.href) window.open(i.href, '_blank', 'noopener');
+  else if (i.run) i.run();
   else if (i.open) openDrawer(i.open);
   else $(i.go)?.scrollIntoView({ behavior: 'smooth' });
 };

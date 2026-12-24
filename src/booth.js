@@ -65,7 +65,7 @@ export function initBooth({ onLevel, toast }) {
       const v = data ? data[Math.floor((i < bars / 2 ? i : bars - i) * 3) + 2] / 255 : (Math.sin(now * 2 + i * 0.4) + 1) * 0.06;
       const r0 = 72, r1 = r0 + 8 + v * 62;
       const grad = wctx.createLinearGradient(cx, cy - r1, cx, cy + r1);
-      grad.addColorStop(0, '#F26B35'); grad.addColorStop(0.55, '#FF9B70'); grad.addColorStop(1, '#7FA6FF');
+      grad.addColorStop(0, '#FFB547'); grad.addColorStop(0.5, '#FF5C8A'); grad.addColorStop(1, '#8B6CFF');
       wctx.strokeStyle = grad; wctx.lineWidth = 3.2; wctx.lineCap = 'round';
       wctx.beginPath();
       wctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
@@ -148,7 +148,7 @@ export function initBooth({ onLevel, toast }) {
       const left = Math.max(0, DURATION - el);
       timeEl.textContent = Math.ceil(left);
       ring.style.strokeDashoffset = CIRC * (el / DURATION);
-      ring.style.stroke = left < 5 ? '#FFFFFF' : '#F26B35';
+      ring.style.stroke = left < 5 ? '#FFB547' : '#FF5C8A';
       if (mic) { drawWave(mic); onLevel(mic.level()); } else drawWave(null);
       if (left <= 0) return finish();
       raf = requestAnimationFrame(tick);
@@ -173,7 +173,7 @@ export function initBooth({ onLevel, toast }) {
     rec.innerHTML = `${icon('RotateCcw', 17)}<span>Go again</span>`; rec.classList.remove('live');
     status.textContent = 'Nice. Read your report, then try another prompt.';
     timeEl.innerHTML = icon('Check', 64, 2);
-    ring.style.strokeDashoffset = 0; ring.style.stroke = '#7FA6FF';
+    ring.style.strokeDashoffset = 0; ring.style.stroke = '#8B6CFF';
     idle();
     // finalise any trailing interim text after a short grace period
     setTimeout(() => score(spoken), 600);
@@ -228,9 +228,9 @@ export function initBooth({ onLevel, toast }) {
     const c = document.createElement('canvas');
     c.width = 1080; c.height = 1350;
     const g = c.getContext('2d');
-    g.fillStyle = '#0B1433'; g.fillRect(0, 0, 1080, 1350);
+    g.fillStyle = '#07060D'; g.fillRect(0, 0, 1080, 1350);
     const rg = g.createRadialGradient(780, 300, 0, 780, 300, 760);
-    rg.addColorStop(0, 'rgba(242,107,53,.28)'); rg.addColorStop(1, 'rgba(11,20,51,0)');
+    rg.addColorStop(0, 'rgba(255,92,138,.30)'); rg.addColorStop(0.5, 'rgba(139,108,255,.14)'); rg.addColorStop(1, 'rgba(7,6,13,0)');
     g.fillStyle = rg; g.fillRect(0, 0, 1080, 1350);
     const logo = new Image();
     logo.src = `${import.meta.env.BASE_URL}mark-light.svg`;
@@ -242,7 +242,9 @@ export function initBooth({ onLevel, toast }) {
     g.fillStyle = '#F26B35'; g.fillText('Up', 186 + w, 152);
     g.fillStyle = 'rgba(255,255,255,.6)'; g.font = 'italic 40px "Instrument Serif", serif';
     g.fillText('30-second speaker booth', 90, 330);
-    g.fillStyle = '#F26B35'; g.font = '800 380px "Cabinet Grotesk", sans-serif';
+    const sg = g.createLinearGradient(70, 0, 760, 0);
+    sg.addColorStop(0, '#FFB547'); sg.addColorStop(0.5, '#FF5C8A'); sg.addColorStop(1, '#8B6CFF');
+    g.fillStyle = sg; g.font = '800 380px "Cabinet Grotesk", sans-serif';
     g.fillText(String(lastScore.total), 70, 690);
     g.fillStyle = '#FFFFFF'; g.font = '700 56px "Cabinet Grotesk", sans-serif';
     g.fillText('stage score', 90, 780);

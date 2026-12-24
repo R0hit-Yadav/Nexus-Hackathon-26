@@ -26,7 +26,7 @@ export function createHero3D(canvas) {
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.45;
+  scene.environmentIntensity = 0.5;
 
   const camera = new PerspectiveCamera(32, 1, 0.1, 100);
   camera.position.set(0, 0.25, 11);
@@ -48,10 +48,18 @@ export function createHero3D(canvas) {
   const logo = new Group();
   rig.add(logo);
   scene.add(rig);
+  // the logo keeps its own colours; on the dark stage navy turns pearl and blue lightens,
+  // just like the light version of the mark
+  const THEMES = {
+    light: { navy: COLORS.navy, blue: COLORS.blue, orange: COLORS.orange, shadow: 0.07, idle: '#6E4FF0', env: 0.45 },
+    dark: { navy: '#ECE8FA', blue: '#7FA6FF', orange: COLORS.orange, shadow: 0, idle: '#8B6CFF', env: 0.6 },
+  };
+  let theme = THEMES[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
   const mats = {};
-  for (const [k, hex] of Object.entries(COLORS)) {
-    mats[k] = new MeshPhysicalMaterial({ color: new Color(hex), roughness: 0.38, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+  for (const k of Object.keys(COLORS)) {
+    mats[k] = new MeshPhysicalMaterial({ color: new Color(theme[k]), roughness: 0.38, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.2 });
   }
+  scene.environmentIntensity = theme.env;
   let star = null;
   for (const part of logoParts()) {
     const shape = new Shape(part.pts.map(([x, y]) => new Vector2((x - 262) * S, -(y - 245) * S)));
@@ -70,7 +78,7 @@ export function createHero3D(canvas) {
   }
 
   // soft contact shadow
-  const ground = new Mesh(new PlaneGeometry(14, 14), new ShadowMaterial({ opacity: 0.08 }));
+  const ground = new Mesh(new PlaneGeometry(14, 14), new ShadowMaterial({ opacity: theme.shadow }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -2.7;
   ground.receiveShadow = true;
@@ -78,7 +86,7 @@ export function createHero3D(canvas) {
 
   // ---- orbiting dust in brand colours ----
   const N = 420, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), seeds = [];
-  const palette = [new Color(COLORS.orange), new Color(COLORS.blue), new Color(COLORS.navy)];
+  const palette = [new Color('#FFB547'), new Color('#FF5C8A'), new Color('#8B6CFF')];
   for (let i = 0; i < N; i++) {
     const s = { r: 2.6 + Math.random() * 1.6, a: Math.random() * Math.PI * 2, y: (Math.random() - 0.5) * 3.4, sp: 0.05 + Math.random() * 0.12 };
     seeds.push(s);
@@ -144,7 +152,7 @@ export function createHero3D(canvas) {
 
     // waves: auto "breathing" pulse when idle, voice-driven when speaking
     const gap = level > 0.12 ? 0.18 : 2.6;
-    if (entered >= 1 && !reduce && t - lastWave > gap) { emit(level > 0.12 ? Math.min(1, level) : 0.1, level > 0.12 ? COLORS.orange : COLORS.blue); lastWave = t; }
+    if (entered >= 1 && !reduce && t - lastWave > gap) { emit(level > 0.12 ? Math.min(1, level) : 0.1, level > 0.12 ? '#FF5C8A' : theme.idle); lastWave = t; }
     for (let i = waves.length - 1; i >= 0; i--) {
       const w = waves[i];
       w.life += dt / 2.4;
@@ -168,6 +176,24 @@ export function createHero3D(canvas) {
     renderer.render(scene, camera);
   };
   requestAnimationFrame(loop);
+
+  // follow the theme toggle: ease every material to the new colour
+  const from = {}, to = {};
+  let blend = 1;
+  new MutationObserver(() => {
+    theme = THEMES[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
+    for (const k of Object.keys(mats)) { from[k] = mats[k].color.clone(); to[k] = new Color(theme[k]); }
+    ground.material.opacity = theme.shadow;
+    scene.environmentIntensity = theme.env;
+    blend = 0;
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  const tick = () => {
+    requestAnimationFrame(tick);
+    if (blend >= 1) return;
+    blend = Math.min(1, blend + 0.035);
+    for (const k of Object.keys(mats)) mats[k].color.copy(from[k]).lerp(to[k], 1 - Math.pow(1 - blend, 3));
+  };
+  requestAnimationFrame(tick);
 
   return {
     setLevel(v) { target = Math.min(1, v); },

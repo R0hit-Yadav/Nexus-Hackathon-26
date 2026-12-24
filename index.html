@@ -8,7 +8,13 @@
   <meta property="og:title" content="InteractUp — Find your voice. Then use it." />
   <meta property="og:description" content="A free national youth community for speaking, leadership and real-world projects." />
   <meta property="og:image" content="/favicon.svg" />
-  <meta name="theme-color" content="#F5F2EA" />
+  <meta name="theme-color" content="#07060d" />
+  <script>
+    /* set the theme before first paint: saved choice, else dark (the original stage look) */
+    (function () { var t; try { t = localStorage.getItem('iu-theme'); } catch (e) {} if (t !== 'light') t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f7f5fc' : '#07060d'); })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
   <link rel="apple-touch-icon" href="/favicon-180.png" />
@@ -49,7 +55,13 @@
 
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="InteractUp home">
-      <img class="brand-mark" src="/mark.svg" alt="" width="31" height="36" />
+      <svg class="brand-mark" viewBox="56 4 412 476" fill="none" aria-hidden="true">
+        <path d="M279.3 212.6A108 108 0 1 1 272.8 399.6" stroke="#2563EB" stroke-width="36"/><path d="M365 414L441 456L422 372Z" fill="#2563EB"/>
+        <path d="M216.8 189.8A120 120 0 1 0 308.8 267.0C316 262 300 196 264 150" stroke="#1F3885" stroke-width="36"/><path d="M157 427L76 468L94 380Z" fill="#1F3885"/>
+        <path d="M266 216C316 264 306 354 226 406C242 352 250 284 266 216Z" fill="#F26B35"/>
+        <path d="M216 414C170 330 254 250 264 148" stroke="#1F3885" stroke-width="32"/><path d="M264 84L304 152H224Z" fill="#1F3885"/>
+        <path d="M264 10Q268 36 294 40Q268 44 264 70Q260 44 234 40Q260 36 264 10Z" fill="#F26B35"/>
+      </svg>
       <span class="brand-word">Interact<b>Up</b></span>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -61,6 +73,7 @@
     </nav>
     <div class="nav-actions">
       <button class="search-btn" id="open-palette" aria-label="Search the site"><i data-icon="Search" data-size="16"></i><span>Search</span><kbd>Ctrl K</kbd></button>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light mode"><i data-icon="Sun" data-size="18" class="t-sun"></i><i data-icon="Moon" data-size="18" class="t-moon"></i></button>
       <a class="btn btn-dark btn-sm" data-link="community" target="_blank" rel="noopener">Join free</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
