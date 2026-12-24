@@ -4,18 +4,20 @@ A reimagined website for **InteractUp**, built for Round 1 of the InteractUp Nex
 
 **Live:** https://r0hit-yadav.github.io/Nexus-Hackathon-26/
 
-InteractUp is a public speaking and leadership community, so this site is designed as a stage. Visitors don't just read about speaking: they speak. The hero is a 3D voice-reactive orb, and the page includes a working 30-second speaker booth that listens live and coaches you.
+InteractUp is a public speaking and leadership community, so this site is designed as a stage. Visitors don't just read about speaking: they speak. The site opens with a logo intro (the InteractUp mark draws itself and flies into the navigation), the hero is the InteractUp logo in 3D that reacts to your voice, and the page includes a working 30-second speaker booth that listens live and coaches you.
 
 ## Features
 
 | Feature | What it does |
 | --- | --- |
-| Voice-reactive 3D orb | 18,000-particle WebGL sphere (custom GLSL noise shader). It follows the cursor and pulses with your microphone. |
+| Logo intro | The vector InteractUp mark draws stroke by stroke, the wordmark reveals, then the curtain rises as the logo flies (FLIP) into the nav. |
+| 3D voice-reactive logo | The real logo extruded in Three.js with physical materials and soft shadow; turns with the cursor, pulses and sends sound-wave rings when you speak. |
+| 3D formats drum | A rolling 3D drum of formats: Debate, JAM, Extempore, Mock Press and more. |
 | Persona switcher | "I'm a Student / College / Brand / Founder" rewrites the hero, CTAs and program filter for each audience. Shareable with `?for=college`. |
-| 30-second speaker booth | Prompt decks (impromptu, persuade, story, interview), 3-2-1 countdown, radial live waveform, live transcript (Web Speech API, en-IN), filler-word highlighting, words-per-minute, stage score, playback, and a downloadable 1080×1080 score card. Audio never leaves the browser. |
-| 13 ecosystems explorer | Filterable cards with tilt and spotlight, each opening a detail drawer with format, audience and the right join action. |
+| 30-second speaker booth | Prompt decks (impromptu, persuade, story, interview), 3-2-1 countdown, radial live waveform, live transcript (Web Speech API, en-IN), filler-word highlighting, words-per-minute, stage score, playback, and a downloadable 1080×1350 branded score card. Audio never leaves the browser. |
+| 13 programs index | A numbered editorial list with line icons, filterable by audience, each opening a detail drawer with format, audience and the right join action. |
 | Find Your Circle quiz | Three questions, weighted scoring, top three matches. |
-| Growth ladder | Listener → Speaker → Competitor → Project Lead → Mentor. |
+| Growth ladder | Listener → Speaker → Competitor → Project Lead → Mentor, drawn as rising 3D steps. |
 | Colleges | Campus chapter benefits, University Immersion Program details and a live cohort cost estimator (₹3,000 / student / day) that writes a WhatsApp proposal request. |
 | Brands & partners | Partnership brief builder: pick services and cities, get a ready brief sent to InteractUp on WhatsApp. |
 | Founders | Blueprint Syndicate, Start-Up Group, Mind Nutrients, pitch-deck submission. |
@@ -25,7 +27,8 @@ InteractUp is a public speaking and leadership community, so this site is design
 ## Stack
 
 - Vite 5, vanilla JavaScript (ES modules), hand-written CSS
-- Three.js with a custom ShaderMaterial for the orb (lazy-loaded so the first paint ships ~14 KB of JS)
+- Three.js (ExtrudeGeometry, MeshPhysicalMaterial, RoomEnvironment) for the 3D logo, loaded during the intro so first paint ships ~18 KB of JS
+- Lucide icons; Cabinet Grotesk, Satoshi and Instrument Serif typefaces
 - Web Audio API (AnalyserNode), MediaRecorder, Web Speech API, Canvas 2D
 - Hosted on GitHub Pages
 
@@ -46,7 +49,7 @@ Every fact on the site (programs, numbers, immersion pricing, contact links) com
 
 ## AI disclosure
 
-This project was built with Claude (Anthropic) as an AI coding assistant, used for research on the existing site, code generation, and drafting documentation. Concept, design direction, review and final decisions are my own.
+This project was built with Claude (Anthropic) as an AI coding assistant, used for research on the existing site, vectorising the logo, code generation, and drafting documentation. Concept, design direction, review and final decisions are my own.
 
 ---
 
